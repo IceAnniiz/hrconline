@@ -1466,9 +1466,10 @@ function updateDraftUI() {
   const allDone = G.player.hand.length >= 6 && G.bot.hand.length >= 6;
 
   // Title & subtitle
+  const opponentLabel = (MP && MP.active && MP.opponentName) ? MP.opponentName : 'บอท';
   document.getElementById('draftTitle').textContent = '🃏 ดราฟต์การ์ด — รอบที่ ' + (totalDone + 1) + '/12';
   document.getElementById('draftSubtitle').textContent = allDone ? '✅ เสร็จแล้ว!' :
-    (isPlayerTurn ? '👤 ถึงคิวคุณ — กดเลือกการ์ด 1 ใบ' : '🤖 บอทกำลังเลือก...');
+    (isPlayerTurn ? '👤 ถึงคิวคุณ — กดเลือกการ์ด 1 ใบ' : '⏳ ' + opponentLabel + ' กำลังเลือก...');
 
   // Counts
   document.getElementById('draftPlayerCount').textContent = G.player.hand.length + '/6';
@@ -1524,6 +1525,18 @@ function draftNextTurn() {
     finishDraft(); return;
   }
   updateDraftUI();
+  // In MP mode: each player only picks on their own turn; opponent pick arrives via message
+  if(MP && MP.active) {
+    // Is it my turn to pick?
+    const myDraftTurn = isDraftPlayerTurn();
+    if(!myDraftTurn) {
+      // Not my turn — just wait for opponent's DRAFT_PICK message
+      return;
+    }
+    // It's my turn — UI is already clickable via updateDraftUI, nothing more to do
+    return;
+  }
+  // Solo mode: bot picks automatically
   if(!isDraftPlayerTurn()) {
     // รอให้ popup ของฝั่งก่อนหน้าหายก่อน แล้วบอทค่อยเลือก
     setTimeout(() => draftBotPick(), 300);
@@ -1532,7 +1545,8 @@ function draftNextTurn() {
 
 function showDraftPickPopup(who, card) {
   const icon = TRIBE_ICONS[card.tribe] || '🃏';
-  const whoLabel = who === 'player' ? '👤 คุณเลือก' : '🤖 บอทเลือก';
+  const opponentLabel = (MP && MP.active && MP.opponentName) ? MP.opponentName : 'บอท';
+  const whoLabel = who === 'player' ? '👤 คุณเลือก' : ('🌐 ' + opponentLabel + ' เลือก');
   const color = who === 'player' ? '#a78bfa' : '#f87171';
   const el = document.getElementById('phasePopup');
   if(!el) return;
@@ -4517,13 +4531,19 @@ Object.assign(window.MP, {
           if(c && G.bot.field[ri][ci]) Object.assign(G.bot.field[ri][ci], c);
         }));
         addLog('🌐 ' + MP.opponentName + ' วางการ์ดเสร็จแล้ว', 'sys');
-        // If it's my turn (I go first), I'm already in draw phase
-        // If it's opponent's turn (they go first), start opponent's turn indicator
-        if(!G.playerGoesFirst) {
-          // Opponent goes first — they'll send END_TURN when done
-          G.phase = 'bot'; renderGame();
-        } else if(G.mulliganDone) {
-          // I go first and I'm done setup — continue
+        if(G.playerGoesFirst) {
+          // I go first — my draw phase should already be running (or start it)
+          if(!G.mulliganDone) {
+            G.mulliganDone = true;
+            startDrawPhase();
+          } else {
+            renderGame();
+          }
+        } else {
+          // Opponent goes first — show bot phase, wait for their END_TURN
+          G.phase = 'bot';
+          MP.myTurn = false;
+          G.mp && (G.mp.myTurn = false);
           renderGame();
         }
         break;
@@ -4805,12 +4825,16 @@ function mpFinishSetup() {
     type: 'SETUP_FIELD',
     field: G.player.field.map(row => row.map(c => c ? {...c} : null))
   });
-  addLog('✅ คุณวางการ์ดเสร็จแล้ว รอคู่ต่อสู้...', 'sys');
-  // If it's my turn, start draw phase; otherwise wait
   if(G.playerGoesFirst) {
+    // I go first — start my draw phase immediately
+    addLog('✅ คุณวางการ์ดเสร็จแล้ว! เริ่มเทิร์นแรก', 'sys');
     startDrawPhase();
   } else {
+    // Opponent goes first — wait for them to finish setup, then their turn starts
+    addLog('✅ คุณวางการ์ดเสร็จแล้ว รอคู่ต่อสู้...', 'sys');
     G.phase = 'waiting_opponent_setup';
+    MP.myTurn = false;
+    G.mp && (G.mp.myTurn = false);
     renderGame();
   }
 }
