@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ฮีโร่ การ์ด คอลเลคชั่น</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
 <style>
 :root{
   --bg:#080818;--bg2:#0f0f2a;--purple:#7c3aed;--purple2:#a855f7;
@@ -341,76 +340,7 @@ nav{
 .phase-popup.show{
   opacity:1;transform:translate(-50%,-50%) scale(1);
 }
-/* ===== MULTIPLAYER LOBBY ===== */
-.lobby-overlay{
-  position:fixed;inset:0;z-index:700;
-  background:linear-gradient(135deg,#060412,#0a0820);
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:0;
-}
-.lobby-box{
-  background:rgba(15,10,40,0.95);border:1px solid rgba(124,58,237,0.4);
-  border-radius:20px;padding:32px 28px;width:min(420px,92vw);
-  box-shadow:0 0 60px rgba(124,58,237,0.2);
-}
-.lobby-title{
-  font-size:1.4rem;font-weight:800;letter-spacing:3px;text-align:center;
-  background:linear-gradient(135deg,#c084fc,#f472b6);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  margin-bottom:6px;
-}
-.lobby-sub{font-size:0.75rem;color:var(--text2);text-align:center;letter-spacing:2px;margin-bottom:24px}
-.lobby-mode-btn{
-  width:100%;padding:14px;border-radius:12px;border:1px solid rgba(124,58,237,0.4);
-  background:rgba(124,58,237,0.08);color:var(--text);cursor:pointer;
-  font-family:inherit;font-size:0.95rem;font-weight:600;letter-spacing:1px;
-  transition:all 0.2s;display:flex;align-items:center;gap:12px;margin-bottom:10px;
-}
-.lobby-mode-btn:hover{background:rgba(124,58,237,0.2);border-color:rgba(168,85,247,0.7);transform:translateY(-1px)}
-.lobby-mode-btn .lbm-icon{font-size:1.5rem;flex-shrink:0}
-.lobby-mode-btn .lbm-text{text-align:left}
-.lobby-mode-btn .lbm-label{font-size:0.95rem;font-weight:700}
-.lobby-mode-btn .lbm-desc{font-size:0.72rem;color:var(--text2);margin-top:2px}
-.lobby-divider{height:1px;background:rgba(124,58,237,0.2);margin:16px 0}
-.lobby-input{
-  width:100%;padding:12px 16px;background:rgba(8,5,24,0.8);
-  border:1px solid rgba(124,58,237,0.4);border-radius:10px;
-  color:var(--text);font-family:inherit;font-size:1.1rem;
-  letter-spacing:4px;text-align:center;text-transform:uppercase;
-  outline:none;transition:border-color 0.2s;
-}
-.lobby-input:focus{border-color:#a855f7}
-.lobby-input::placeholder{letter-spacing:2px;font-size:0.85rem;color:rgba(200,180,255,0.3)}
-.lobby-room-code{
-  font-size:2.5rem;font-weight:900;letter-spacing:8px;text-align:center;
-  color:#c084fc;text-shadow:0 0 20px rgba(192,132,252,0.5);
-  margin:12px 0;font-variant-numeric:tabular-nums;
-}
-.lobby-status{
-  text-align:center;font-size:0.82rem;color:var(--text2);
-  margin:8px 0;min-height:20px;
-}
-.lobby-status.ok{color:#10b981}
-.lobby-status.err{color:#ef4444}
-.lobby-status.wait{color:#f59e0b}
-.lobby-back{
-  background:none;border:none;color:var(--text2);cursor:pointer;
-  font-family:inherit;font-size:0.8rem;letter-spacing:1px;
-  padding:8px;margin-top:8px;width:100%;text-align:center;
-  transition:color 0.2s;
-}
-.lobby-back:hover{color:var(--text)}
-.mp-indicator{
-  position:fixed;top:60px;right:12px;z-index:400;
-  background:rgba(10,5,30,0.9);border:1px solid rgba(124,58,237,0.3);
-  border-radius:8px;padding:6px 12px;font-size:0.72rem;color:var(--text2);
-  display:none;gap:6px;align-items:center;
-}
-.mp-indicator.show{display:flex}
-.mp-dot{width:7px;height:7px;border-radius:50%;background:#10b981;
-  box-shadow:0 0 8px #10b981;animation:pulse-dot 1.5s infinite}
-@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
-
+/* Old stats row hidden */
 .fc-stats-row{display:none}
 /* Card ability tooltip */
 .card-ability-tip{
@@ -919,77 +849,62 @@ nav{
   /* Hide desktop side-by-side layout */
   .game-main { display: none !important; }
 }
+
+/* ===== LOBBY PAGE ===== */
+.lobby-box{
+  background:linear-gradient(135deg,rgba(15,12,40,0.98),rgba(8,8,24,0.98));
+  border:1px solid rgba(168,85,247,0.4);border-radius:18px;
+  padding:28px 24px;width:min(94vw,420px);text-align:center;
+  box-shadow:0 24px 80px rgba(0,0,0,0.8),0 0 50px rgba(124,58,237,0.15);
+}
+.lobby-box h2{
+  font-size:1.25rem;letter-spacing:2px;margin-bottom:6px;
+  background:linear-gradient(135deg,#c084fc,#f472b6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.lobby-input{
+  width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(168,85,247,0.5);
+  background:rgba(30,20,60,0.8);color:var(--text);font-family:inherit;
+  font-size:0.9rem;text-align:center;letter-spacing:2px;margin-bottom:10px;
+  outline:none;transition:border-color .2s;box-sizing:border-box;
+}
+.lobby-input:focus{border-color:#a855f7;}
+.lobby-input::placeholder{letter-spacing:normal;color:rgba(180,160,220,0.4);}
+.lobby-status{
+  font-size:0.78rem;min-height:22px;padding:4px 8px;
+  border-radius:8px;margin-bottom:12px;transition:all .3s;
+}
+.lobby-status.ok{background:rgba(16,185,129,0.15);color:#34d399;}
+.lobby-status.err{background:rgba(239,68,68,0.15);color:#f87171;}
+.lobby-status.info{background:rgba(124,58,237,0.15);color:#c084fc;}
+.room-code-display{
+  font-size:1.8rem;font-weight:900;letter-spacing:8px;
+  color:#f472b6;text-shadow:0 0 20px rgba(244,114,182,0.5);
+  padding:12px;background:rgba(244,114,182,0.08);
+  border-radius:10px;border:1px solid rgba(244,114,182,0.25);
+  cursor:pointer;user-select:all;margin-bottom:8px;
+}
+.player-name-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:600;
+}
+.waiting-dots{display:inline-block;}
+.waiting-dots span{animation:dotBlink 1.2s infinite;}
+.waiting-dots span:nth-child(2){animation-delay:.4s;}
+.waiting-dots span:nth-child(3){animation-delay:.8s;}
+@keyframes dotBlink{0%,100%{opacity:.2;}50%{opacity:1;}}
 </style>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
 
 <nav>
   <div class="nav-title">⚔️ ฮีโร่ การ์ด</div>
   <button class="nav-btn active" onclick="showPage('gallery')">คลัง</button>
-  <button class="nav-btn" onclick="openGameLobby()">ทดลองเล่น</button>
+  <button class="nav-btn" onclick="showPage('game')">ทดลองเล่น</button>
   <button class="nav-btn" onclick="showPage('tutorial')">📖 สอนเล่น</button>
+  <button class="nav-btn" id="navOnline" onclick="showPage('lobby')">🌐 ออนไลน์</button>
 </nav>
-
-<!-- MULTIPLAYER INDICATOR -->
-<div class="mp-indicator" id="mpIndicator">
-  <div class="mp-dot"></div>
-  <span id="mpIndicatorText">กำลังเชื่อมต่อ...</span>
-</div>
-
-<!-- LOBBY OVERLAY -->
-<div class="lobby-overlay" id="lobbyOverlay" style="display:none">
-  <!-- หน้าเลือกโหมด -->
-  <div class="lobby-box" id="lobbyMain">
-    <div class="lobby-title">⚔️ ฮีโร่ การ์ด</div>
-    <div class="lobby-sub">เลือกโหมดการเล่น</div>
-    <button class="lobby-mode-btn" onclick="lobbyStartBot()">
-      <span class="lbm-icon">🤖</span>
-      <span class="lbm-text">
-        <div class="lbm-label">เล่นกับ AI</div>
-        <div class="lbm-desc">ฝึกฝีมือกับบอท เล่นได้ทันที</div>
-      </span>
-    </button>
-    <button class="lobby-mode-btn" onclick="lobbyShowCreate()">
-      <span class="lbm-icon">🏠</span>
-      <span class="lbm-text">
-        <div class="lbm-label">สร้างห้อง</div>
-        <div class="lbm-desc">สร้างรหัสห้องแล้วส่งให้เพื่อน</div>
-      </span>
-    </button>
-    <button class="lobby-mode-btn" onclick="lobbyShowJoin()">
-      <span class="lbm-icon">🚪</span>
-      <span class="lbm-text">
-        <div class="lbm-label">เข้าห้อง</div>
-        <div class="lbm-desc">กรอกรหัสห้องจากเพื่อน</div>
-      </span>
-    </button>
-  </div>
-
-  <!-- หน้าสร้างห้อง -->
-  <div class="lobby-box" id="lobbyCreate" style="display:none">
-    <div class="lobby-title">🏠 สร้างห้อง</div>
-    <div class="lobby-sub">ส่งรหัสนี้ให้เพื่อน</div>
-    <div class="lobby-room-code" id="lobbyRoomCode">----</div>
-    <div class="lobby-status wait" id="lobbyCreateStatus">⏳ กำลังสร้างห้อง...</div>
-    <div class="lobby-status" id="lobbyCreateWait" style="display:none">รอเพื่อนเข้าห้อง...</div>
-    <button class="lobby-back" onclick="lobbyBack()">← กลับ</button>
-  </div>
-
-  <!-- หน้าเข้าห้อง -->
-  <div class="lobby-box" id="lobbyJoin" style="display:none">
-    <div class="lobby-title">🚪 เข้าห้อง</div>
-    <div class="lobby-sub">กรอกรหัสห้องจากเพื่อน</div>
-    <div style="margin-bottom:12px">
-      <input class="lobby-input" id="lobbyJoinInput" maxlength="4" placeholder="กรอกรหัส 4 ตัว" oninput="this.value=this.value.toUpperCase()">
-    </div>
-    <button class="lobby-mode-btn" style="justify-content:center" onclick="lobbyDoJoin()">
-      <span class="lbm-icon">▶</span>
-      <span class="lbm-text"><div class="lbm-label">เข้าห้อง</div></span>
-    </button>
-    <div class="lobby-status" id="lobbyJoinStatus"></div>
-    <button class="lobby-back" onclick="lobbyBack()">← กลับ</button>
-  </div>
-</div>
 
 <div id="galleryPage" class="page active">
   <div class="gallery-header">
@@ -1006,9 +921,94 @@ nav{
       <h2>⚔️ ทดลองเล่น</h2>
       <p>แข่งขันกับบอทด้วยการ์ดสุ่มจากกองกลาง<br>ผู้เล่นแต่ละคนมีพลังชีวิต 20 HP<br>รับการ์ดเริ่มต้น 6 ใบ แล้วเลือกวางลงสนาม</p>
       <div class="modal-btns">
-        <button class="mbtn green" onclick="lobbyStartBot()">🎮 เริ่มเกม</button>
+        <button class="mbtn green" onclick="initGame()">🎮 เริ่มเกม</button>
         <button class="mbtn" onclick="showPage('gallery')">↩ กลับ</button>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== LOBBY PAGE ===== -->
+<div id="lobbyPage" class="page">
+  <div style="display:flex;align-items:center;justify-content:center;min-height:82vh;padding:16px;">
+    <div class="lobby-box">
+      <h2>🌐 เล่นออนไลน์</h2>
+      <p style="font-size:0.8rem;color:var(--text2);margin-bottom:18px;">เล่นกับเพื่อนแบบ P2P — ต้องการอินเทอร์เน็ต</p>
+
+      <!-- Step 1: ใส่ชื่อ -->
+      <div id="lobbyStepName">
+        <div style="font-size:0.78rem;color:var(--text2);margin-bottom:6px;">ชื่อที่จะแสดงในเกม</div>
+        <input id="lobbyNameInput" class="lobby-input" placeholder="ใส่ชื่อของคุณ" maxlength="16" style="letter-spacing:normal;">
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="mbtn green" style="flex:1" onclick="lobbyConfirmName()">✅ ยืนยัน</button>
+          <button class="mbtn" style="flex:1" onclick="showPage('gallery')">↩ กลับ</button>
+        </div>
+      </div>
+
+      <!-- Step 2: เลือกสร้าง/เข้าร่วม -->
+      <div id="lobbyStepChoice" style="display:none;">
+        <div style="font-size:0.85rem;color:#c084fc;margin-bottom:14px;">
+          สวัสดี <strong id="lobbyMyNameDisplay"></strong> 👋
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button class="mbtn green" style="flex:1;padding:14px 8px;font-size:0.9rem;" onclick="lobbyCreateRoom()">
+            ➕ สร้างห้อง
+          </button>
+          <button class="mbtn" style="flex:1;padding:14px 8px;font-size:0.9rem;" onclick="lobbyShowJoin()">
+            🔑 เข้าห้อง
+          </button>
+        </div>
+        <button class="mbtn" style="width:100%;font-size:0.78rem;opacity:0.6" onclick="lobbyBack()">↩ เปลี่ยนชื่อ</button>
+      </div>
+
+      <!-- Step 3a: Host — แสดง Room Code -->
+      <div id="lobbyStepHost" style="display:none;">
+        <div style="font-size:0.8rem;color:var(--text2);margin-bottom:8px;">รหัสห้องของคุณ — แชร์ให้เพื่อน</div>
+        <div class="room-code-display" id="lobbyRoomCode" onclick="lobbyCopyCode()" title="คลิกเพื่อคัดลอก">----</div>
+        <div style="font-size:0.7rem;color:var(--text2);margin-bottom:12px;">คลิกเพื่อคัดลอก</div>
+        <div id="lobbyStatusHost" class="lobby-status info">
+          ⏳ รอเพื่อนเข้าร่วม<span class="waiting-dots"><span>.</span><span>.</span><span>.</span></span>
+        </div>
+        <button class="mbtn danger" style="width:100%;margin-top:8px;" onclick="lobbyCancel()">❌ ยกเลิก</button>
+      </div>
+
+      <!-- Step 3b: Guest — ใส่ Room Code -->
+      <div id="lobbyStepJoin" style="display:none;">
+        <div style="font-size:0.8rem;color:var(--text2);margin-bottom:6px;">ใส่รหัสห้อง 4 หลัก</div>
+        <input id="lobbyCodeInput" class="lobby-input" placeholder="XXXX" maxlength="4"
+               oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"
+               onkeydown="if(event.key==='Enter') lobbyJoinRoom()">
+        <div id="lobbyStatusJoin" class="lobby-status" style="min-height:22px;"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="mbtn green" style="flex:1" onclick="lobbyJoinRoom()">🔑 เข้าห้อง</button>
+          <button class="mbtn" style="flex:1" onclick="lobbyShowChoice()">↩ กลับ</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Connected — รอเริ่มเกม -->
+      <div id="lobbyStepReady" style="display:none;">
+        <div id="lobbyStatusReady" class="lobby-status ok">✅ เชื่อมต่อสำเร็จ!</div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <div class="player-name-badge" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);color:#c084fc;">
+            👤 <span id="lobbyP1Name">-</span>
+          </div>
+          <div style="color:var(--text2);font-size:0.8rem;align-self:center;">VS</div>
+          <div class="player-name-badge" style="background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);color:#f87171;">
+            👤 <span id="lobbyP2Name">-</span>
+          </div>
+        </div>
+        <div id="lobbyHostBtn" style="display:none;">
+          <button class="mbtn green" style="width:100%;padding:14px;font-size:1rem;" onclick="lobbyStartGame()">
+            ▶ เริ่มเกม!
+          </button>
+        </div>
+        <div id="lobbyGuestWait" style="display:none;">
+          <div class="lobby-status info">รอ Host เริ่มเกม<span class="waiting-dots"><span>.</span><span>.</span><span>.</span></span></div>
+        </div>
+        <button class="mbtn danger" style="width:100%;margin-top:8px;font-size:0.78rem;" onclick="lobbyCancel()">❌ ออกจากห้อง</button>
+      </div>
+
     </div>
   </div>
 </div>
@@ -1057,7 +1057,7 @@ nav{
       <p>บทเรียนแบบ interactive — กดตามจริง ทีละขั้นตอน</p>
       <div class="tut-chapter-list" id="tutChapterList"></div>
       <button class="ctrl-btn primary" style="width:100%;padding:12px;font-size:1rem;margin-top:16px" onclick="startTutorial(0)">▶ เริ่มสอนตั้งแต่ต้น</button>
-      <button class="ctrl-btn" style="width:100%;padding:10px;font-size:0.85rem;margin-top:8px" onclick="openGameLobby()">🎮 เล่นเกมจริงเลย</button>
+      <button class="ctrl-btn" style="width:100%;padding:10px;font-size:0.85rem;margin-top:8px" onclick="showPage('game')">🎮 เล่นเกมจริงเลย</button>
     </div>
   </div>
 </div>
@@ -1399,7 +1399,7 @@ function shuffle(arr) {
 }
 
 function initGame() {
-  MP.isMP = false;
+  if(MP && MP.active) { MP.active = false; }  // Reset MP when starting solo game
   const allIds = shuffle([...Array(35)].map((_,i)=>i+1));
   G = {
     deck: [...allIds],
@@ -1416,8 +1416,8 @@ function initGame() {
     flashCards: [],
     mulliganDone: false, mulliganSelected: [],
     discardUsedThisTurn: false,
-    draftPickLocked: false,
   };
+  // ไม่แจกไพ่ที่นี่ — ระบบดราฟต์จะจัดการเอง
   showFirstChoice();
 }
 
@@ -1549,29 +1549,25 @@ function showDraftPickPopup(who, card) {
 
 function draftPickCard(idx) {
   if(!isDraftPlayerTurn()) return;
+  if(MP && MP.active) { mpDraftPickCard(idx); return; }
   if(G.draftPickLocked) return;
   if(idx < 0 || idx >= G.draftPool.length) return;
-  // MP guest: ส่ง action ไป host แทน
-  if(MP.isMP && MP.role === 'guest') {
-    mpGuestDraftPick(idx);
-    return;
-  }
   G.draftPickLocked = true;
   const card = G.draftPool.splice(idx, 1)[0];
   G.player.hand.push(card);
   addLog('👤 เลือก: ' + card.name,'sys');
   showDraftPickPopup('player', card);
   updateDraftUI();
-  if(MP.isMP) mpSyncFull();
   setTimeout(() => {
     G.draftPickLocked = false;
     draftNextTurn();
-    if(MP.isMP) mpSyncFull();
   }, 2200);
 }
 
 function draftBotPick() {
   if(G.draftPool.length === 0) { finishDraft(); return; }
+  // In MP: opponent picks on their own — wait for DRAFT_PICK message
+  if(MP && MP.active) { updateDraftUI(); return; }
 
   const picked = G.bot.hand;
   const pickedTribes = picked.map(c => c.tribe);
@@ -1646,7 +1642,7 @@ function finishDraft() {
   setTimeout(() => {
     document.getElementById('draftOverlay').style.display = 'none';
     G.mulliganDone = true;
-    botPlaceCards();
+    if(!(MP && MP.active)) botPlaceCards();
     startSetupPhase();
   }, 1200);
 }
@@ -1658,6 +1654,7 @@ function startSetupPhase() {
 }
 
 function finishSetup() {
+  if(MP && MP.active) { mpFinishSetup(); return; }
   const hasCard = G.player.field[0].some(Boolean) || G.player.field[1].some(Boolean);
   if(!hasCard) { toast('⚠️ วางการ์ดอย่างน้อย 1 ใบก่อนเริ่มเกม'); return; }
   G.mulliganDone = true;
@@ -1676,6 +1673,10 @@ function startDrawPhase() {
   G.rogueSkillUsedThisTurn = false;
   G.rogueDoubleActive = false;
   G.discardUsedThisTurn = false;
+  if(MP && MP.active) {
+    MP.myTurn = true;
+    G.mp && (G.mp.myTurn = true);
+  }
   addLog('── เทิร์น ' + G.turnNum + ' ของคุณ ──','sys');
   showPhasePopup('📥', 'จั่วการ์ด — เทิร์น ' + G.turnNum, '#a78bfa');
 
@@ -1763,6 +1764,7 @@ function confirmDiscard() {
   G.player.hand.push(newCard);
   G.discardUsedThisTurn = true;
   addLog('🔄 ทิ้ง ' + discarded.name + ' → รับ ' + newCard.name, 'sys');
+  if(MP && MP.active) MP.sendAction({ type:'DISCARD', handIdx: G._discardChosenIdx, newCardId: newCard.id });
   closeDiscardOverlay();
   finishDrawPhase();
 }
@@ -1774,6 +1776,7 @@ function skipDiscard() {
   }
   G.discardUsedThisTurn = true;
   addLog('🃏 มือเต็ม 6 ใบ — ข้ามการทิ้ง', 'sys');
+  if(MP && MP.active) MP.sendAction({ type:'DISCARD_SKIP' });
   closeDiscardOverlay();
   finishDrawPhase();
 }
@@ -1840,16 +1843,9 @@ function startSettingPhase() {
 }
 
 function startBotTurn() {
+  // In MP mode, there is no bot — opponent controls their turn
+  if(MP && MP.active) { G.phase = 'bot'; renderGame(); return; }
   clearPhaseTimer(); G.phase = 'bot'; G.swapMode = false;
-  // MP mode: บอท = เพื่อน ไม่ต้อง AI
-  if(MP.isMP) {
-    showPhasePopup('👥', 'เทิร์นเพื่อน', '#fb923c');
-    addLog('👥 เทิร์นเพื่อน...', 'sys');
-    G.turn = 'bot';
-    mpSyncFull();
-    renderGame();
-    return;
-  }
   showPhasePopup('🤖', 'เทิร์นบอท', '#fb923c');
   addLog('🤖 บอทกำลังคิด...','sys');
   renderGame();
@@ -2386,27 +2382,21 @@ function countCards(side) {
 
 function showResult(r) {
   clearPhaseTimer(); G.phase = 'ended';
-  let msgs;
-  if(MP.isMP) {
-    msgs = {
-      win:  ['🏆','ชัยชนะ!','คุณชนะ!'],
-      lose: ['💀','พ่ายแพ้...','คุณแพ้!'],
-      draw: ['🤝','เสมอ!','พลังชีวิตหมดพร้อมกัน'],
-    };
-  } else {
-    msgs = {
-      win:  ['🏆','ชัยชนะ!','คุณเอาชนะบอทได้แล้ว!'],
-      lose: ['💀','พ่ายแพ้...','บอทเอาชนะคุณในครั้งนี้'],
-      draw: ['🤝','เสมอ!','พลังชีวิตทั้งสองฝ่ายหมดพร้อมกัน'],
-    };
+  if(MP && MP.active) {
+    // Notify opponent
+    MP.sendAction({ type:'GAME_OVER', result: r });
   }
+  const msgs = {
+    win:  ['🏆','ชัยชนะ!','คุณเอาชนะบอทได้แล้ว!'],
+    lose: ['💀','พ่ายแพ้...','บอทเอาชนะคุณในครั้งนี้'],
+    draw: ['🤝','เสมอ!','พลังชีวิตทั้งสองฝ่ายหมดพร้อมกัน'],
+  };
   const [icon,title,msg] = msgs[r];
-  const replayFn = MP.isMP ? ()=>{closeModal();mpDestroy();openGameLobby();} : ()=>{closeModal();initGame();};
   openModal(title,
-    '<div class="result-screen"><span class="result-icon">' + icon + '</span><p>' + msg + '<br>คุณ: ' + G.player.hp + ' HP | ' + (MP.isMP?'เพื่อน':'บอท') + ': ' + G.bot.hp + ' HP</p></div>',
+    '<div class="result-screen"><span class="result-icon">' + icon + '</span><p>' + msg + '<br>คุณ: ' + G.player.hp + ' HP | บอท: ' + G.bot.hp + ' HP</p></div>',
     [
-      {label:'🔄 เล่นใหม่', cls:'green', fn: replayFn},
-      {label:'📖 คลัง', cls:'', fn:()=>{closeModal();mpDestroy();showPage('gallery');}},
+      {label:'🔄 เล่นใหม่', cls:'green', fn:()=>{closeModal();initGame();}},
+      {label:'📖 คลัง', cls:'', fn:()=>{closeModal();showPage('gallery');}},
     ]
   );
 }
@@ -2560,14 +2550,14 @@ function renderGameMobile(gc, phaseNames, botHpPct, playerHpPct) {
     '<div class="mobile-hp-row">' +
       '<div class="player-bar">' +
         '<div class="player-avatar" style="border-color:#ef4444">🤖</div>' +
-        '<div style="flex:1;min-width:0"><div class="player-name">บอท</div>' +
+        '<div style="flex:1;min-width:0"><div class="player-name">' + (MP&&MP.active?(MP.opponentName||'บอท'):'บอท') + '</div>' +
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:' + botHpPct + '%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>' +
         '<div class="player-hp-text">❤️ ' + G.bot.hp + '/' + G.bot.maxHp + '</div></div>' +
         '<button class="ctrl-btn" style="padding:1px 4px;font-size:.58rem;flex-shrink:0" onclick="showGraveyard(\'bot\')">🪦' + G.bot.graveyard.length + '</button>' +
       '</div>' +
       '<div class="player-bar">' +
         '<div class="player-avatar" style="border-color:#a855f7">👤</div>' +
-        '<div style="flex:1;min-width:0"><div class="player-name">คุณ</div>' +
+        '<div style="flex:1;min-width:0"><div class="player-name">' + (MP&&MP.active?(MP.myName||'คุณ'):'คุณ') + '</div>' +
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:' + playerHpPct + '%"></div></div>' +
         '<div class="player-hp-text">❤️ ' + G.player.hp + '/' + G.player.maxHp + '</div></div>' +
         '<button class="ctrl-btn" style="padding:1px 4px;font-size:.58rem;flex-shrink:0" onclick="showGraveyard(\'player\')">🪦' + G.player.graveyard.length + '</button>' +
@@ -2603,7 +2593,7 @@ function renderGameMobile(gc, phaseNames, botHpPct, playerHpPct) {
       (G.phase!=='bot'&&G.phase!=='setup'&&G.phase!=='ended' ? ' <span class="timer-text" id="timerText">' + G.phaseTimeLeft + 's</span>' : '') +
       '</div>' +
       '<span class="turn-banner" style="flex-shrink:0">T' + G.turnNum + '</span>' +
-      (G.phase==='bot' ? '<div class="bot-thinking" style="font-size:0.65rem">บอทคิด<div class="dot-anim"><span></span><span></span><span></span></div></div>' : '') +
+      (G.phase==='bot' ? '<div class="bot-thinking" style="font-size:0.65rem">' + (MP&&MP.active?'รอ '+MP.opponentName:'บอทคิด') + '<div class="dot-anim"><span></span><span></span><span></span></div></div>' : '') +
       renderPhaseButtons() +
     '</div>' +
     // Hand
@@ -2618,7 +2608,7 @@ function renderGameMobile(gc, phaseNames, botHpPct, playerHpPct) {
 function renderGame() {
   const gc = document.getElementById('gameContainer');
   if(!G.player) return;
-  const phaseNames = {setup:'วางการ์ด',draw:'จั่วการ์ด',attack:'โจมตี',setting:'เซ็ตติ้ง',bot:'เทิร์นบอท',ended:'จบเกม'};
+  const phaseNames = {setup:'วางการ์ด',draw:'จั่วการ์ด',attack:'โจมตี',setting:'เซ็ตติ้ง',bot:(MP&&MP.active?'รอ '+MP.opponentName:'เทิร์นบอท'),waiting_opponent_setup:'รอคู่ต่อสู้วางการ์ด',ended:'จบเกม'};
   const botHpPct  = Math.max(0, G.bot.hp/G.bot.maxHp*100);
   const playerHpPct = Math.max(0, G.player.hp/G.player.maxHp*100);
 
@@ -2674,7 +2664,7 @@ function renderGame() {
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
       '<div class="player-bar">' +
         '<div class="player-avatar" style="border-color:#ef4444">🤖</div>' +
-        '<div style="flex:1"><div class="player-name">บอท</div>' +
+        '<div style="flex:1"><div class="player-name">' + (MP&&MP.active?(MP.opponentName||'บอท'):'บอท') + '</div>' +
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:' + botHpPct + '%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>' +
         '<div class="player-hp-text">❤️ ' + G.bot.hp + ' / ' + G.bot.maxHp + '</div></div>' +
         '<div style="font-size:0.75rem;color:var(--text2);font-weight:600">🃏' + G.bot.hand.length + ' 🪦' + G.bot.graveyard.length + '</div>' +
@@ -2682,7 +2672,7 @@ function renderGame() {
       '</div>' +
       '<div class="player-bar">' +
         '<div class="player-avatar" style="border-color:#a855f7">👤</div>' +
-        '<div style="flex:1"><div class="player-name">คุณ</div>' +
+        '<div style="flex:1"><div class="player-name">' + (MP&&MP.active?(MP.myName||'คุณ'):'คุณ') + '</div>' +
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:' + playerHpPct + '%"></div></div>' +
         '<div class="player-hp-text">❤️ ' + G.player.hp + ' / ' + G.player.maxHp + '</div></div>' +
         '<div style="font-size:0.75rem;color:var(--text2);font-weight:600">🃏' + G.player.hand.length + ' 🪦' + G.player.graveyard.length + '</div>' +
@@ -2706,7 +2696,7 @@ function renderGame() {
       (G.phase!=='bot'&&G.phase!=='setup'&&G.phase!=='ended' ? ' <span class="timer-text" id="timerText">' + G.phaseTimeLeft + 's</span>' : '') +
       '</div>' +
       '<div class="turn-banner">เทิร์น ' + G.turnNum + '</div>' +
-      (G.phase==='bot' ? '<div class="bot-thinking">บอทคิด<div class="dot-anim"><span></span><span></span><span></span></div></div>' : '') +
+      (G.phase==='bot' ? '<div class="bot-thinking">' + (MP&&MP.active?'รอ '+MP.opponentName:'บอทคิด') + '<div class="dot-anim"><span></span><span></span><span></span></div></div>' : '') +
       renderPhaseButtons() +
     '</div>' +
 
@@ -2901,14 +2891,20 @@ function renderHandCard(c, i) {
 }
 
 function renderPhaseButtons() {
-  if(G.phase==='setup') return '<button class="ctrl-btn primary" onclick="finishSetup()">✅ เริ่มเกม</button>';
-  if(G.phase==='draw')  return '<button class="ctrl-btn primary" onclick="startAttackPhase()">⚔️ เฟสโจมตี</button>';
+  const mpNotMyTurn = MP && MP.active && !MP.myTurn;
+  if(G.phase==='setup') return mpNotMyTurn
+    ? '<span style="font-size:0.8rem;color:var(--text2)">⏳ รอผู้เล่นอีกคนวางการ์ด...</span>'
+    : '<button class="ctrl-btn primary" onclick="finishSetup()">✅ เริ่มเกม</button>';
+  if(G.phase==='draw')  return mpNotMyTurn
+    ? '<span style="font-size:0.8rem;color:var(--text2)">⏳ รอคิว...</span>'
+    : '<button class="ctrl-btn primary" onclick="startAttackPhase()">⚔️ เฟสโจมตี</button>';
   if(G.phase==='attack') {
     return '<div style="display:flex;gap:6px">' +
       '<button class="ctrl-btn" onclick="startSettingPhase()">🔄 เซ็ตติ้ง</button>' +
       (G.selectedAttacker ? '<button class="ctrl-btn danger" onclick="cancelAttack()">❌ ยกเลิก</button>' : '') +
       '</div>';
   }
+  if(G.phase==='waiting_opponent_setup') return '<span style="font-size:0.8rem;color:var(--text2)">⏳ รอ ' + (MP&&MP.active?MP.opponentName:'คู่ต่อสู้') + ' วางการ์ด...</span>';
   if(G.phase==='setting') return '<button class="ctrl-btn primary" onclick="endPlayerTurn()">⏭️ จบเทิร์น</button>';
   return '';
 }
@@ -2916,6 +2912,7 @@ function renderPhaseButtons() {
 // ============ INTERACTIONS ============
 function onHandCardClick(i) {
   if(G.phase==='ended') return;
+  if(MP && MP.active && !MP.myTurn) { toast('⏳ ยังไม่ถึงคิวของคุณ'); return; }
   if(G.setupMode || G.phase==='draw') {
     G.selectedHandCard = (G.selectedHandCard===i ? null : i);
     renderGame();
@@ -2924,6 +2921,7 @@ function onHandCardClick(i) {
 
 function onSlotClick(side, ri, ci) {
   if(G.phase==='ended') return;
+  if(MP && MP.active && !MP.myTurn && G.phase !== 'setup') { toast('⏳ ยังไม่ถึงคิวของคุณ'); return; }
   const card = G.player.field[ri][ci];
 
   // SETUP / DRAW
@@ -2932,6 +2930,7 @@ function onSlotClick(side, ri, ci) {
       const placed = G.player.hand.splice(G.selectedHandCard,1)[0];
       if(placed.tribe==='rogue') placed.rogueTurnCount = 0;
       G.player.field[ri][ci] = placed;
+      if(MP && MP.active) MP.sendAction({ type:'PLACE_CARD', cardId:placed.id, ri, ci });
       G.selectedHandCard = null; renderGame(); return;
     }
     if(G.selectedHandCard !== null && card) {
@@ -2979,6 +2978,7 @@ function onSlotClick(side, ri, ci) {
       const b = G.player.field[ri][ci];
       G.player.field[G.swapSrc.ri][G.swapSrc.ci] = b;
       G.player.field[ri][ci] = a;
+      if(MP && MP.active) MP.sendAction({ type:'SWAP', r1:G.swapSrc.ri, c1:G.swapSrc.ci, r2:ri, c2:ci });
       G.swapSrc = null;
       addLog('🔄 สลับตำแหน่งการ์ด','sys');
     }
@@ -3085,10 +3085,22 @@ function onBotTargetClick(ri, ci) {
   ac.attackedThisTurn = true;
   if(atk.ri===0) G.attacksDoneThisTurn.front = true;
   else G.attacksDoneThisTurn.back = true;
-  // rogueDouble: only 1 attack total allowed
   if(G.rogueDoubleActive) {
     G.attacksDoneThisTurn.front = true;
     G.attacksDoneThisTurn.back = true;
+  }
+  // MP: send this attack to opponent
+  if(MP && MP.active) {
+    const rdMult2 = G.rogueDoubleActive ? 2 : 1;
+    const sendAtk = Math.max(0, (ac.atk + (ac.atkBonus||0)) * rdMult2);
+    MP.sendAction({
+      type: 'ATTACK',
+      attackerTribe: ac.tribe,
+      ri: atk.ri, ci: atk.ci,
+      targetRi: ri, targetCi: ci,
+      atkVal: sendAtk,
+      assassinBack: atk.assassinBack || false,
+    });
   }
   G.selectedAttacker = null; G.attackerZone = null;
   checkWin(); renderGame();
@@ -3148,6 +3160,12 @@ function doMageAttackFire(ri, ci, targetRi, targetCi) {
   c.attackedThisTurn = true;
   if(ri===0) G.attacksDoneThisTurn.front = true; else G.attacksDoneThisTurn.back = true;
   if(G.rogueDoubleActive) { G.attacksDoneThisTurn.front = true; G.attacksDoneThisTurn.back = true; }
+  if(MP && MP.active) {
+    MP.sendAction({ type:'ATTACK', attackerTribe:'mage', ri, ci,
+      targetRi, targetCi, atkVal,
+      randTargets: randTwo.map(t => ({ri:t.ri, ci:t.ci}))
+    });
+  }
   G.selectedAttacker = null; checkWin(); renderGame();
 }
 
@@ -3180,6 +3198,13 @@ function doMageHealFire(ri, ci, targetRi, targetCi) {
   });
   c.attackedThisTurn = true;
   if(ri===0) G.attacksDoneThisTurn.front = true; else G.attacksDoneThisTurn.back = true;
+  if(MP && MP.active) {
+    MP.sendAction({ type:'ATTACK', attackerTribe:'mage_heal', ri, ci,
+      targetRi, targetCi, healVal,
+      randHealTargets: randTwo.map(t=>({ri:t.ri,ci:t.ci})),
+      randHealVal: healVal
+    });
+  }
   G.selectedAttacker = null; renderGame();
 }
 
@@ -3290,6 +3315,7 @@ function rogueBoostAll(card, ri, ci) {
   G.player.field.forEach(row => row.forEach(c => {
     if(c) { c.atkBonus = (c.atkBonus||0) + 2; c.bonusDecayNextTurn = true; }
   }));
+  if(MP && MP.active) MP.sendAction({ type:'ROGUE_SKILL', skill:'boost' });
   addLog('⚡ ' + card.name + ' ระเบิดพลัง — ATK ฝ่ายเราทั้งหมด +2 จนจบเทิร์น','sys');
   G.rogueSkillUsedThisTurn = true;
   showPhasePopup('⚡', 'ระเบิดพลัง! ATK +2 ทุกตัว', '#f59e0b');
@@ -3302,6 +3328,7 @@ function rogueWeaken(card, ri, ci) {
   }));
   card.roguePoints--; card.rogueUsedThisTurn = true;
   G.rogueSkillUsedThisTurn = true;
+  if(MP && MP.active) MP.sendAction({ type:'ROGUE_SKILL', skill:'weaken' });
   addLog('🎭 ' + card.name + ' ใช้สกิลอ่อนแอ — ลด ATK บอททั้งหมด -2 เทิร์นถัดไป','sys');
   showPhasePopup('⬇️', 'อ่อนแอ! ATK บอท -2', '#a78bfa');
   renderGame();
@@ -3316,6 +3343,7 @@ function rogueShatter(card, ri, ci) {
   card.roguePoints--; card.rogueUsedThisTurn = true;
   G.rogueSkillUsedThisTurn = true;
   G.rogueShatterActive = true;
+  if(MP && MP.active) MP.sendAction({ type:'ROGUE_SKILL', skill:'shatter' });
   addLog('🎭 ' + card.name + ' ใช้สกิลทลายเกราะ — DEF บอททุกตัวเหลือ 0 (' + names.join(', ') + ')','sys');
   showPhasePopup('💥', 'ทลายเกราะ! DEF บอท = 0', '#ef4444');
   renderGame();
@@ -3390,12 +3418,6 @@ function showCardAbility(tribe, el) {
 }
 
 function endPlayerTurn() {
-  if(MP.isMP && !mpIsMyTurn()) { toast('⏳ ยังไม่ใช่เทิร์นของคุณ'); return; }
-  // MP guest ส่ง action ไป host
-  if(MP.isMP && MP.role === 'guest') {
-    mpSend({ type: 'action', action: 'end_turn', data: {} });
-    return;
-  }
   if(G.rogueShatterActive) {
     G.bot.field[0].forEach(c => {
       if(c && c.tribe==='tank' && c._savedDef!==undefined) {
@@ -3403,11 +3425,23 @@ function endPlayerTurn() {
       }
     });
     G.rogueShatterActive = false;
-  addLog('💥 DEF บอทฟื้นตัว (หมดผลทลายเกราะ)','sys');
+    addLog('💥 DEF บอทฟื้นตัว (หมดผลทลายเกราะ)','sys');
   }
   G.swapMode = false;
-  addLog('── จบเทิร์นผู้เล่น ──','sys');
+  addLog('── จบเทิร์นของคุณ ──','sys');
   checkWin();
+  if(MP && MP.active) {
+    // Send end-of-turn + my current field state to opponent
+    MP.myTurn = false;
+    G.mp && (G.mp.myTurn = false);
+    MP.sendAction({
+      type: 'END_TURN',
+      field: G.player.field.map(row => row.map(c => c ? {...c} : null))
+    });
+    G.phase = 'bot';  // visually show "waiting for opponent"
+    renderGame();
+    return;
+  }
   if(G.player.hp>0 && G.bot.hp>0) startBotTurn();
   renderGame();
 }
@@ -3844,11 +3878,11 @@ function tutRenderGame() {
     gc.innerHTML =
       '<div class="mobile-hp-row">'+
         '<div class="player-bar"><div class="player-avatar" style="border-color:#ef4444">🤖</div>'+
-        '<div style="flex:1"><div class="player-name">บอท</div>'+
+        '<div style="flex:1">' + (MP&&MP.active?(MP.opponentName||'บอท'):'บอท') + '</div>'+
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:'+botHpPct+'%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>'+
         '<div class="player-hp-text">❤️ '+G.bot.hp+'/'+G.bot.maxHp+'</div></div></div>'+
         '<div class="player-bar"><div class="player-avatar" style="border-color:#a855f7">👤</div>'+
-        '<div style="flex:1"><div class="player-name">คุณ</div>'+
+        '<div style="flex:1">' + (MP&&MP.active?(MP.myName||'คุณ'):'คุณ') + '</div>'+
         '<div class="player-hp-bar"><div class="player-hp-fill" style="width:'+playerHpPct+'%"></div></div>'+
         '<div class="player-hp-text">❤️ '+G.player.hp+'/'+G.player.maxHp+'</div></div></div>'+
       '</div>'+
@@ -3881,11 +3915,11 @@ function tutRenderGame() {
   gc.innerHTML =
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px" id="tutHpArea">'+
       '<div class="player-bar"><div class="player-avatar" style="border-color:#ef4444">🤖</div>'+
-      '<div style="flex:1"><div class="player-name">บอท</div>'+
+      '<div style="flex:1">' + (MP&&MP.active?(MP.opponentName||'บอท'):'บอท') + '</div>'+
       '<div class="player-hp-bar"><div class="player-hp-fill" style="width:'+botHpPct+'%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div>'+
       '<div class="player-hp-text">❤️ '+G.bot.hp+' / '+G.bot.maxHp+'</div></div></div>'+
       '<div class="player-bar"><div class="player-avatar" style="border-color:#a855f7">👤</div>'+
-      '<div style="flex:1"><div class="player-name">คุณ</div>'+
+      '<div style="flex:1">' + (MP&&MP.active?(MP.myName||'คุณ'):'คุณ') + '</div>'+
       '<div class="player-hp-bar"><div class="player-hp-fill" style="width:'+playerHpPct+'%"></div></div>'+
       '<div class="player-hp-text">❤️ '+G.player.hp+' / '+G.player.maxHp+'</div></div></div>'+
     '</div>'+
@@ -4194,457 +4228,593 @@ function tutNextStep() {
   tutShowStep();
 }
 
-// ============================================================
-// MULTIPLAYER (PeerJS)
-// MP.role = 'host' | 'guest' | null
-// MP.conn = DataConnection
-// host = player (ผู้เล่น 1), guest = opponent (ผู้เล่น 2)
-// ============================================================
-const MP = {
-  peer: null, conn: null, role: null,
-  roomCode: null, ready: false,
-};
-
-function mpRandCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return Array.from({length:4}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
-}
-
-function lobbyShow() {
-  document.getElementById('lobbyOverlay').style.display = 'flex';
-  document.getElementById('lobbyMain').style.display = 'block';
-  document.getElementById('lobbyCreate').style.display = 'none';
-  document.getElementById('lobbyJoin').style.display = 'none';
-}
-function lobbyBack() {
-  mpDestroy();
-  document.getElementById('lobbyCreate').style.display = 'none';
-  document.getElementById('lobbyJoin').style.display = 'none';
-  document.getElementById('lobbyMain').style.display = 'block';
-}
-function lobbyStartBot() {
-  document.getElementById('lobbyOverlay').style.display = 'none';
-  MP.role = null;
-  showPage('game');
-  initGame();
-}
-function lobbyShowCreate() {
-  document.getElementById('lobbyMain').style.display = 'none';
-  document.getElementById('lobbyCreate').style.display = 'block';
-  document.getElementById('lobbyRoomCode').textContent = '----';
-  document.getElementById('lobbyCreateStatus').textContent = '⏳ กำลังสร้างห้อง...';
-  document.getElementById('lobbyCreateStatus').className = 'lobby-status wait';
-  document.getElementById('lobbyCreateWait').style.display = 'none';
-  mpCreateRoom();
-}
-function lobbyShowJoin() {
-  document.getElementById('lobbyMain').style.display = 'none';
-  document.getElementById('lobbyJoin').style.display = 'block';
-  document.getElementById('lobbyJoinInput').value = '';
-  document.getElementById('lobbyJoinStatus').textContent = '';
-}
-
-function mpDestroy() {
-  if(MP.conn) { try { MP.conn.close(); } catch(e){} MP.conn = null; }
-  if(MP.peer) { try { MP.peer.destroy(); } catch(e){} MP.peer = null; }
-  MP.role = null; MP.roomCode = null; MP.ready = false;
-  document.getElementById('mpIndicator').classList.remove('show');
-}
-
-function mpCreateRoom() {
-  mpDestroy();
-  MP.role = 'host';
-  const code = mpRandCode();
-  MP.roomCode = code;
-  MP.peer = new Peer('hcc-' + code, {
-    debug: 0,
-    config: { iceServers: [
-      { urls: 'stun:stun.l.google.com:19302' },
-      { urls: 'stun:stun1.l.google.com:19302' },
-    ]}
-  });
-  MP.peer.on('open', () => {
-    document.getElementById('lobbyRoomCode').textContent = code;
-    document.getElementById('lobbyCreateStatus').textContent = '✅ ห้องพร้อมแล้ว!';
-    document.getElementById('lobbyCreateStatus').className = 'lobby-status ok';
-    document.getElementById('lobbyCreateWait').style.display = 'block';
-  });
-  MP.peer.on('connection', (conn) => {
-    MP.conn = conn;
-    mpSetupConn();
-  });
-  MP.peer.on('error', (e) => {
-    document.getElementById('lobbyCreateStatus').textContent = '❌ เกิดข้อผิดพลาด: ' + e.type;
-    document.getElementById('lobbyCreateStatus').className = 'lobby-status err';
-  });
-}
-
-function lobbyDoJoin() {
-  const code = document.getElementById('lobbyJoinInput').value.trim().toUpperCase();
-  if(code.length !== 4) {
-    document.getElementById('lobbyJoinStatus').textContent = '⚠️ กรุณากรอกรหัส 4 ตัว';
-    document.getElementById('lobbyJoinStatus').className = 'lobby-status err';
-    return;
-  }
-  document.getElementById('lobbyJoinStatus').textContent = '⏳ กำลังเชื่อมต่อ...';
-  document.getElementById('lobbyJoinStatus').className = 'lobby-status wait';
-  mpDestroy();
-  MP.role = 'guest';
-  MP.roomCode = code;
-  MP.peer = new Peer(undefined, {
-    debug: 0,
-    config: { iceServers: [
-      { urls: 'stun:stun.l.google.com:19302' },
-      { urls: 'stun:stun1.l.google.com:19302' },
-    ]}
-  });
-  MP.peer.on('open', () => {
-    MP.conn = MP.peer.connect('hcc-' + code, { reliable: true });
-    mpSetupConn();
-  });
-  MP.peer.on('error', (e) => {
-    document.getElementById('lobbyJoinStatus').textContent = '❌ ไม่พบห้อง หรือเกิดข้อผิดพลาด';
-    document.getElementById('lobbyJoinStatus').className = 'lobby-status err';
-  });
-}
-
-function mpSetupConn() {
-  MP.conn.on('open', () => {
-    MP.ready = true;
-    if(MP.role === 'guest') {
-      document.getElementById('lobbyJoinStatus').textContent = '✅ เชื่อมต่อสำเร็จ! รอ host เริ่มเกม...';
-      document.getElementById('lobbyJoinStatus').className = 'lobby-status ok';
-      // guest ส่งสัญญาณว่าพร้อมแล้ว
-      mpSend({ type: 'guest_ready' });
-    }
-    if(MP.role === 'host') {
-      document.getElementById('lobbyCreateWait').textContent = '✅ เพื่อนเข้าห้องแล้ว! กำลังเริ่มเกม...';
-    }
-    mpShowIndicator();
-  });
-
-  MP.conn.on('data', (msg) => mpHandleMsg(msg));
-
-  MP.conn.on('close', () => {
-    MP.ready = false;
-    mpShowIndicator(false);
-    if(G.phase && G.phase !== 'ended') {
-      toast('⚠️ เพื่อนตัดการเชื่อมต่อ');
-      addLog('⚠️ เพื่อนตัดการเชื่อมต่อ', 'sys');
-    }
-  });
-
-  MP.conn.on('error', (e) => {
-    toast('❌ Connection error: ' + e);
-  });
-}
-
-function mpSend(msg) {
-  if(MP.conn && MP.conn.open) {
-    MP.conn.send(JSON.stringify(msg));
-  }
-}
-
-function mpHandleMsg(raw) {
-  let msg;
-  try { msg = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch(e) { return; }
-
-  if(msg.type === 'guest_ready') {
-    // host รับรู้ว่า guest พร้อม → เริ่มเกม
-    document.getElementById('lobbyOverlay').style.display = 'none';
-    showPage('game');
-    // host เป็น player, guest เป็น opponent
-    // host initGame แล้ว sync state ให้ guest
-    MP.role = 'host';
-    initGameMP();
-    return;
-  }
-
-  if(msg.type === 'game_state') {
-    // guest รับ state จาก host แล้ว apply
-    const saved = msg.state;
-    G = saved;
-    // แปลง field กลับ (JSON serialize ทำลาย reference)
-    renderGame();
-    return;
-  }
-
-  if(msg.type === 'start_game') {
-    // guest ได้รับสัญญาณว่าเกมเริ่ม
-    document.getElementById('lobbyOverlay').style.display = 'none';
-    showPage('game');
-    return;
-  }
-
-  if(msg.type === 'action') {
-    // รับ action จากอีกฝ่าย apply แล้ว sync กลับ
-    mpApplyRemoteAction(msg.action, msg.data);
-    return;
-  }
-
-  if(msg.type === 'full_sync') {
-    mpApplyFullSync(msg.state);
-    return;
-  }
-}
-
-function mpShowIndicator(on=true) {
-  const el = document.getElementById('mpIndicator');
-  const txt = document.getElementById('mpIndicatorText');
-  if(on) {
-    el.classList.add('show');
-    txt.textContent = MP.role === 'host' ? '🏠 Host' : '🚪 Guest';
-  } else {
-    el.classList.remove('show');
-  }
-}
-
-// ============================================================
-// MULTIPLAYER GAME FLOW
-// host = player side ใน G, guest = bot side ใน G
-// เมื่อ guest กระทำ → ส่ง action → host apply ใน bot side
-// ============================================================
-function initGameMP() {
-  // host init เกมปกติ แต่ไม่มีบอท
-  MP.isMP = true;
-  const allIds = shuffle([...Array(35)].map((_,i)=>i+1));
-  G = {
-    deck: [...allIds],
-    player: { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0 },
-    bot:    { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0 },
-    turn: 'player', phase: 'setup', turnNum: 1,
-    phaseTimer: null, phaseTimeLeft: 0, log: [],
-    attacksDoneThisTurn: {front:false,back:false},
-    setupMode: false, swapMode: false, swapSrc: null,
-    selectedAttacker: null, attackerZone: null, attackTarget: null,
-    playerGoesFirst: true, selectedHandCard: null,
-    rogueShatterActive: false, rogueDoubleActive: false, rogueSkillUsedThisTurn: false,
-    firstTurnLimitAttack: true,
-    flashCards: [],
-    mulliganDone: false, mulliganSelected: [],
-    discardUsedThisTurn: false,
-    draftPlayerFirst: true,
-    draftPickLocked: false,
-  };
-  // notify guest เกมเริ่ม
-  mpSend({ type: 'start_game' });
-  // เริ่ม draft
-  startDraftPhaseMP();
-}
-
-function startDraftPhaseMP() {
-  const poolSize = 16;
-  G.draftPool = [];
-  while(G.draftPool.length < poolSize && G.deck.length > 0) {
-    G.draftPool.push(makeCard(G.deck.pop()));
-  }
-  G.player.hand = []; G.bot.hand = [];
-  G.draftPlayerFirst = true;
-  addLog('🃏 Draft เริ่ม — คุณ (Host) เลือกก่อน', 'sys');
-  // sync pool ให้ guest
-  mpSyncFull();
-  renderDraftScreen();
-  draftNextTurn();
-}
-
-function mpSyncFull() {
-  if(!MP.ready || MP.role !== 'host') return;
-  // ส่ง state ทั้งหมดยกเว้น timer
-  const state = JSON.parse(JSON.stringify(G));
-  state.phaseTimer = null;
-  mpSend({ type: 'full_sync', state });
-}
-
-function mpApplyFullSync(state) {
-  // guest apply state จาก host
-  const oldLog = G.log || [];
-  G = state;
-  G.phaseTimer = null;
-  // ถ้า guest ต้องการ render
-  if(document.getElementById('lobbyOverlay').style.display === 'none') {
-    renderGame();
-    // ถ้าอยู่ใน draft
-    if(G.draftPool) {
-      document.getElementById('draftOverlay').style.display = 'block';
-      updateDraftUI();
-    }
-  }
-}
-
-// guest เลือก draft card → ส่ง action ไป host
-function mpGuestDraftPick(idx) {
-  if(MP.role !== 'guest') return;
-  mpSend({ type: 'action', action: 'draft_pick', data: { idx } });
-}
-
-// host apply guest draft pick (bot side)
-function mpApplyRemoteAction(action, data) {
-  if(action === 'draft_pick') {
-    // host apply เป็น bot pick
-    if(data.idx < 0 || data.idx >= G.draftPool.length) return;
-    const card = G.draftPool.splice(data.idx, 1)[0];
-    G.bot.hand.push(card);
-    addLog('👥 เพื่อนเลือก: ' + card.name, 'sys');
-    showDraftPickPopup('bot', card);
-    updateDraftUI();
-    setTimeout(() => {
-      draftNextTurn();
-      mpSyncFull();
-    }, 2200);
-    return;
-  }
-
-  if(action === 'place_card') {
-    const { handIdx, ri, ci } = data;
-    if(handIdx < 0 || handIdx >= G.bot.hand.length) return;
-    if(G.bot.field[ri][ci]) return;
-    G.bot.field[ri][ci] = G.bot.hand.splice(handIdx, 1)[0];
-    renderGame(); mpSyncFull(); return;
-  }
-
-  if(action === 'end_setup') {
-    // guest กด "เริ่มเกม"
-    G.phase = 'draw';
-    addLog('👥 เพื่อนวางการ์ดเสร็จแล้ว', 'sys');
-    mpCheckBothSetupDone();
-    return;
-  }
-
-  if(action === 'end_turn') {
-    // guest จบเทิร์น → host apply endPlayerTurn แทน bot turn
-    mpGuestEndTurn();
-    return;
-  }
-
-  if(action === 'attack') {
-    mpApplyRemoteAttack(data);
-    return;
-  }
-
-  if(action === 'rogue_skill') {
-    mpApplyRemoteRogueSkill(data);
-    return;
-  }
-}
-
-// ============================================================
-// HOST เก็บสถานะว่า setup เสร็จทั้งคู่หรือยัง
-// ============================================================
-function mpCheckBothSetupDone() {
-  const hostDone = G.player.field[0].some(Boolean) || G.player.field[1].some(Boolean);
-  const guestDone = G.bot.field[0].some(Boolean) || G.bot.field[1].some(Boolean);
-  if(hostDone && guestDone) {
-    G.phase = 'setup_done';
-    addLog('⚔️ ทั้งสองฝ่ายพร้อมแล้ว!', 'sys');
-    mpSyncFull();
-    setTimeout(() => { startDrawPhase(); mpSyncFull(); }, 800);
-  } else {
-    mpSyncFull();
-  }
-}
-
-function mpGuestEndTurn() {
-  // guest จบเทิร์น → ทำเหมือน endPlayerTurn แต่สำหรับ bot side
-  if(G.rogueShatterActive) {
-    G.player.field[0].forEach(c => {
-      if(c && c.tribe==='tank' && c._savedDef!==undefined) {
-        c.def=c._savedDef; delete c._savedDef; c.tauntActive=c.def>0;
-      }
-    });
-    G.rogueShatterActive = false;
-  }
-  G.swapMode = false;
-  addLog('── เพื่อนจบเทิร์น ──', 'sys');
-  checkWin();
-  if(G.player.hp>0 && G.bot.hp>0) startDrawPhase();
-  mpSyncFull();
-  renderGame();
-}
-
-function mpApplyRemoteAttack(data) {
-  // guest โจมตีมา → apply ใน bot side โจมตี player side
-  // data: { attackerRi, attackerCi, targetRi, targetCi, targetSide }
-  // (ใน perspective ของ guest: player=bot, bot=player)
-  const attCard = G.bot.field[data.aRi][data.aCi];
-  if(!attCard) return;
-  const tgt = data.tSide === 'bot'
-    ? G.bot.field[data.tRi][data.tCi]   // guest โจมตีตัวเอง? ไม่น่าเกิด
-    : G.player.field[data.tRi][data.tCi];
-  if(!tgt) return;
-  const atkVal = Math.max(0, attCard.atk + (attCard.atkBonus||0));
-  dealDamageToCard(atkVal, attCard, tgt, data.tRi, data.tCi, 'player', false);
-  attCard.attackedThisTurn = true;
-  checkWin();
-  mpSyncFull();
-  renderGame();
-}
-
-function mpApplyRemoteRogueSkill(data) {
-  // guest ใช้สกิลสอดแนม
-  const card = G.bot.field[data.ri][data.ci];
-  if(!card || card.tribe !== 'rogue') return;
-  if((card.roguePoints||0) <= 0) return;
-  card.roguePoints--; card.rogueUsedThisTurn = true;
-  if(data.skill === 'boostAll') {
-    G.bot.field.forEach(row => row.forEach(c => {
-      if(c) { c.atkBonus=(c.atkBonus||0)+2; c.bonusDecayNextTurn=true; }
-    }));
-    showPhasePopup('⚡','ระเบิดพลัง! ATK +2 ทุกตัว','#f59e0b');
-    addLog('👥 เพื่อนใช้: ⚡ ระเบิดพลัง','sys');
-  } else if(data.skill === 'weaken') {
-    G.player.field.forEach(row => row.forEach(c => {
-      if(c) { c.atkBonus=(c.atkBonus||0)-2; c.bonusDecayNextTurn=true; }
-    }));
-    showPhasePopup('⬇️','อ่อนแอ! ATK ศัตรู -2','#a78bfa');
-    addLog('👥 เพื่อนใช้: ⬇️ อ่อนแอ','sys');
-  } else if(data.skill === 'shatter') {
-    G.player.field.forEach(row => row.forEach(c => {
-      if(c && c.def>0) { c._savedDef=c.def; c.def=0; c.tauntActive=false; }
-    }));
-    G.rogueShatterActive = true;
-    showPhasePopup('💥','ทลายเกราะ! DEF = 0','#ef4444');
-    addLog('👥 เพื่อนใช้: 💥 ทลายเกราะ','sys');
-  } else if(data.skill === 'double') {
-    G.rogueDoubleActive = true;
-    showPhasePopup('✨','พลังสองเท่า! ×2','#34d399');
-    addLog('👥 เพื่อนใช้: ✨ พลังสองเท่า','sys');
-  }
-  mpSyncFull();
-  renderGame();
-}
-
-// ============================================================
-// OVERRIDE: ฟังก์ชันที่ต้อง sync เมื่อ MP mode
-// ============================================================
-function mpIsMyTurn() {
-  if(!MP.isMP) return true;
-  if(MP.role === 'host') return G.turn === 'player';
-  if(MP.role === 'guest') return G.turn === 'bot'; // guest control bot side
-  return true;
-}
-
-function openGameLobby() {
-  showPage('game');
-  MP.isMP = false;
-  document.getElementById('lobbyOverlay').style.display = 'flex';
-  document.getElementById('lobbyMain').style.display = 'block';
-  document.getElementById('lobbyCreate').style.display = 'none';
-  document.getElementById('lobbyJoin').style.display = 'none';
-}
-
-// patch showPage เพื่อเปิด lobby
+// Patch showPage for tutorial
 function showPage(p) {
-  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-  const pg = document.getElementById(p + 'Page');
-  if(pg) pg.classList.add('active');
-  const btn = document.querySelector('.nav-btn[onclick*="' + p + '"]');
-  if(btn) btn.classList.add('active');
-  if(p === 'tutorial') {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+  document.getElementById(p+'Page').classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  if(p==='gallery') btns[0].classList.add('active');
+  else if(p==='game') btns[1].classList.add('active');
+  else if(p==='tutorial') {
+    btns[2].classList.add('active');
     document.getElementById('tutMenuPage').classList.remove('hidden');
     document.getElementById('tutWrap').classList.remove('active');
   }
+  else if(p==='lobby') { btns[3] && btns[3].classList.add('active'); }
 }
+
+// ============ END CORE GAME ============
+
+// ============================================================
+// MULTIPLAYER SYSTEM  (PeerJS P2P)
+// ============================================================
+// Convention:
+//   G.player = "me" always, G.bot = "opponent" always
+//   Host controls deck seed & first-turn order
+//   Every player action is wrapped in mpAction() which:
+//     1. Applies locally
+//     2. Sends to peer so peer can mirror it
+// ============================================================
+
+const MP = {
+  peer: null,
+  conn: null,
+  isHost: false,
+  myName: '',
+  opponentName: '',
+  roomCode: '',
+  active: false,       // true = we are in a MP game
+  myTurn: false,       // is it currently my turn?
+  connected: false,
+  mySide: 'player',   // host = player, guest = bot (from host's G perspective)
+
+  // ── Lobby UI helpers ──────────────────────────────────────
+  setStatus(msg, color='var(--text2)') {
+    const el = document.getElementById('lobbyStatusMsg');
+    if(el) { el.textContent = msg; el.style.color = color; }
+  },
+
+  // Generate a 6-char room code
+  genCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let c = '';
+    for(let i=0; i<6; i++) c += chars[Math.floor(Math.random()*chars.length)];
+    return c;
+  },
+
+  // ── Create room (Host) ────────────────────────────────────
+  create(name) {
+    this.myName = name;
+    this.isHost = true;
+    this.roomCode = this.genCode();
+    this.peer = new Peer('hcg-' + this.roomCode, { debug: 0 });
+
+    this.peer.on('open', () => {
+      document.getElementById('lobbyRoomCode').textContent = this.roomCode;
+      document.getElementById('lobbyMain').style.display = 'none';
+      document.getElementById('lobbyWaiting').style.display = '';
+      this.setStatus('✅ ห้องพร้อมแล้ว รอผู้เล่นอีกคน...', '#10b981');
+    });
+
+    this.peer.on('connection', (conn) => {
+      this.conn = conn;
+      this._setupConn();
+    });
+
+    this.peer.on('error', (e) => {
+      this.setStatus('❌ เกิดข้อผิดพลาด: ' + e.type, '#f87171');
+      this._resetLobby();
+    });
+  },
+
+  // ── Join room (Guest) ──────────────────────────────────────
+  join(name, code) {
+    this.myName = name;
+    this.isHost = false;
+    this.roomCode = code.toUpperCase();
+    this.peer = new Peer('hcg-guest-' + Date.now(), { debug: 0 });
+
+    this.peer.on('open', () => {
+      this.setStatus('⏳ กำลังเชื่อมต่อ...', '#f59e0b');
+      this.conn = this.peer.connect('hcg-' + this.roomCode, { reliable: true });
+      this._setupConn();
+    });
+
+    this.peer.on('error', (e) => {
+      let msg = 'เกิดข้อผิดพลาด: ' + e.type;
+      if(e.type === 'peer-unavailable') msg = '❌ ไม่พบห้องนี้ กรุณาตรวจสอบรหัส';
+      this.setStatus(msg, '#f87171');
+      this._resetLobby();
+    });
+  },
+
+  // ── Setup data channel ───────────────────────────────────
+  _setupConn() {
+    this.conn.on('open', () => {
+      this.connected = true;
+      // Exchange names
+      this._send({ type: 'HELLO', name: this.myName });
+    });
+
+    this.conn.on('data', (msg) => {
+      this._onReceive(msg);
+    });
+
+    this.conn.on('close', () => {
+      this.connected = false;
+      if(MP.active && G.phase !== 'ended') {
+        // Opponent disconnected mid-game
+        MP.active = false;
+        openModal('📡 ขาดการเชื่อมต่อ',
+          '<p>ผู้เล่น <strong>' + MP.opponentName + '</strong> ออกจากเกม</p>',
+          [
+            {label:'🏠 ล็อบบี้', cls:'', fn:()=>{ closeModal(); showPage('lobby'); MP._resetLobby(); }},
+            {label:'🎮 เล่น vs บอท', cls:'green', fn:()=>{ closeModal(); MP.active = false; }},
+          ]
+        );
+      }
+    });
+
+    this.conn.on('error', (e) => {
+      this.setStatus('❌ connection error: ' + e, '#f87171');
+    });
+  },
+
+  // ── Send message to peer ──────────────────────────────────
+  _send(msg) {
+    if(this.conn && this.conn.open) {
+      this.conn.send(msg);
+    }
+  },
+
+  // ── Receive message from peer ─────────────────────────────
+  _onReceive(msg) {
+    switch(msg.type) {
+
+      case 'HELLO':
+        // Opponent told us their name
+        this.opponentName = msg.name;
+        if(this.isHost) {
+          // Host: show ready screen, offer start
+          this._showReadyScreen();
+          this._send({ type: 'HELLO_ACK', name: this.myName });
+        }
+        break;
+
+      case 'HELLO_ACK':
+        // Guest: got host's name
+        this.opponentName = msg.name;
+        this._showReadyScreen();
+        break;
+
+      case 'START_GAME':
+        // Host sends deck seed and who goes first
+        this._guestStartGame(msg);
+        break;
+
+      case 'ACTION':
+        // Opponent performed a game action — apply it locally as the opponent
+        this._applyOpponentAction(msg.action);
+        break;
+
+      case 'GAME_OVER':
+        // Opponent's local result is inverse of ours
+        // 'win' from opponent means we lose
+        if(msg.result === 'win') showResult('lose');
+        else if(msg.result === 'lose') showResult('win');
+        else showResult('draw');
+        break;
+
+      case 'CHAT':
+        addLog('💬 ' + this.opponentName + ': ' + msg.text, 'sys');
+        break;
+    }
+  },
+
+  // ── Show ready screen in lobby ────────────────────────────
+  _showReadyScreen() {
+    document.getElementById('lobbyMain').style.display = 'none';
+    document.getElementById('lobbyWaiting').style.display = 'none';
+    document.getElementById('lobbyReady').style.display = '';
+    document.getElementById('lobbyReadyMsg').textContent = '🎉 เชื่อมต่อแล้ว!';
+    document.getElementById('lobbyReadyNames').textContent =
+      this.myName + '  ⚔️  ' + this.opponentName;
+    if(this.isHost) {
+      document.getElementById('lobbyStartBtnArea').style.display = '';
+      document.getElementById('lobbyWaitHost').style.display = 'none';
+    } else {
+      document.getElementById('lobbyStartBtnArea').style.display = 'none';
+      document.getElementById('lobbyWaitHost').style.display = '';
+    }
+    this.setStatus('✅ พร้อมแล้ว!', '#10b981');
+  },
+
+  // ── Host starts the game ──────────────────────────────────
+  hostStartGame(playerGoesFirst) {
+    const seed = Date.now();
+    const shuffledIds = seededShuffle([...Array(35)].map((_,i)=>i+1), seed);
+    this._send({
+      type: 'START_GAME',
+      seed,
+      shuffledIds,
+      hostGoesFirst: playerGoesFirst,  // true = host goes first
+      hostName: this.myName,
+      guestName: this.opponentName,
+    });
+    this._initMpGame(shuffledIds, playerGoesFirst, true);
+  },
+
+  // ── Guest receives game start ─────────────────────────────
+  _guestStartGame(msg) {
+    // Guest is always "player", host is "opponent"
+    // If host goes first → guest goes second
+    const guestGoesFirst = !msg.hostGoesFirst;
+    this._initMpGame(msg.shuffledIds, guestGoesFirst, false);
+  },
+
+  // ── Init game in MP mode ──────────────────────────────────
+  _initMpGame(shuffledIds, iGoFirst, isHost) {
+    this.active = true;
+    this.isHost = isHost;
+    this.myTurn = iGoFirst;
+
+    // Build G same as initGame but with fixed deck
+    G = {
+      deck: [...shuffledIds],
+      player: { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0, name: this.myName },
+      bot:    { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0, name: this.opponentName },
+      turn: 'player', phase: 'setup', turnNum: 1,
+      phaseTimer: null, phaseTimeLeft: 0, log: [],
+      attacksDoneThisTurn: {front:false,back:false},
+      setupMode: false, swapMode: false, swapSrc: null,
+      selectedAttacker: null, attackerZone: null, attackTarget: null,
+      playerGoesFirst: iGoFirst, selectedHandCard: null,
+      rogueShatterActive: false, rogueDoubleActive: false, rogueSkillUsedThisTurn: false,
+      firstTurnLimitAttack: false,
+      flashCards: [],
+      mulliganDone: false, mulliganSelected: [],
+      discardUsedThisTurn: false,
+      mp: { active: true, myTurn: iGoFirst },
+    };
+
+    showPage('game');
+    addLog('🌐 เกมออนไลน์: ' + this.myName + ' vs ' + this.opponentName, 'sys');
+    // Start draft — same deck, same pool order (deterministic)
+    startDraftPhase();
+  },
+
+  // ── Wrap any local action & send to peer ─────────────────
+  // Call this AFTER applying locally. It records & transmits.
+  sendAction(action) {
+    if(!this.active) return;
+    this._send({ type: 'ACTION', action });
+  },
+
+  // ── Apply an action received from opponent ────────────────
+  _applyOpponentAction(action) {
+    switch(action.type) {
+
+      // Draft: opponent picked card at index `idx` from pool
+      case 'DRAFT_PICK':
+        if(G.draftPool && G.draftPool[action.idx] !== undefined) {
+          const card = G.draftPool.splice(action.idx, 1)[0];
+          G.bot.hand.push(card);
+          addLog('🌐 ' + MP.opponentName + ' เลือก: ' + card.name, 'sys');
+          showDraftPickPopup && showDraftPickPopup('bot', card);
+          updateDraftUI && updateDraftUI();
+          setTimeout(() => draftNextTurn(), 2200);
+        }
+        break;
+
+      // Opponent finished setup (placed cards)
+      case 'SETUP_FIELD':
+        G.bot.field = action.field.map(row =>
+          row.map(c => c ? makeCard(c.id) : null)
+        );
+        action.field.forEach((row, ri) => row.forEach((c, ci) => {
+          if(c && G.bot.field[ri][ci]) Object.assign(G.bot.field[ri][ci], c);
+        }));
+        addLog('🌐 ' + MP.opponentName + ' วางการ์ดเสร็จแล้ว', 'sys');
+        // If it's my turn (I go first), I'm already in draw phase
+        // If it's opponent's turn (they go first), start opponent's turn indicator
+        if(!G.playerGoesFirst) {
+          // Opponent goes first — they'll send END_TURN when done
+          G.phase = 'bot'; renderGame();
+        } else if(G.mulliganDone) {
+          // I go first and I'm done setup — continue
+          renderGame();
+        }
+        break;
+
+      // Opponent's draw phase done → it's their attack phase
+      case 'START_ATTACK':
+        // opponent's turn started - update phase indicators
+        G.phase = 'bot';
+        renderGame();
+        break;
+
+      // Opponent end turn → my draw phase begins
+      case 'END_TURN':
+        // Apply opponent's final field state
+        if(action.field) {
+          action.field.forEach((row, ri) => row.forEach((c, ci) => {
+            if(c && G.bot.field[ri][ci]) Object.assign(G.bot.field[ri][ci], c);
+            else if(!c) G.bot.field[ri][ci] = null;
+          }));
+        }
+        MP.myTurn = true;
+        G.mp.myTurn = true;
+        G.turnNum++;
+        addLog('── เทิร์น ' + G.turnNum + ' — คิวของคุณ ──', 'sys');
+        startDrawPhase();
+        break;
+
+      // Opponent attacked one of my cards
+      case 'ATTACK':
+        _mpApplyAttack(action);
+        break;
+
+      // Opponent used rogue skill
+      case 'ROGUE_SKILL':
+        _mpApplyRogueSkill(action);
+        break;
+
+      // Opponent did discard+draw
+      case 'DISCARD':
+        if(G.bot.hand.length > 0) {
+          const discarded = G.bot.hand.splice(action.handIdx, 1)[0];
+          G.bot.hand.push(makeCard(action.newCardId));
+          addLog('🔄 ' + MP.opponentName + ' ทิ้ง ' + discarded.name, 'sys');
+        }
+        break;
+
+      // Opponent swapped card positions
+      case 'SWAP':
+        {
+          const a = G.bot.field[action.r1][action.c1];
+          const b = G.bot.field[action.r2][action.c2];
+          G.bot.field[action.r1][action.c1] = b;
+          G.bot.field[action.r2][action.c2] = a;
+        }
+        break;
+
+      // Opponent placed card from hand to field during setup/draw
+      case 'PLACE_CARD':
+        {
+          const cardIdx = G.bot.hand.findIndex(c => c.id === action.cardId);
+          if(cardIdx !== -1) {
+            const card = G.bot.hand.splice(cardIdx, 1)[0];
+            if(card.tribe==='rogue') card.rogueTurnCount = 0;
+            G.bot.field[action.ri][action.ci] = card;
+          }
+        }
+        break;
+
+      // Opponent's discard offer resolved (skip)
+      case 'DISCARD_SKIP':
+        addLog('🃏 ' + MP.opponentName + ' ข้ามการทิ้งการ์ด', 'sys');
+        break;
+    }
+    checkWin();
+    renderGame();
+  },
+
+  // ── Reset lobby UI ────────────────────────────────────────
+  _resetLobby() {
+    if(this.peer) { try { this.peer.destroy(); } catch(e){} }
+    this.peer = null; this.conn = null; this.connected = false; this.active = false;
+    document.getElementById('lobbyMain').style.display = '';
+    document.getElementById('lobbyWaiting').style.display = 'none';
+    document.getElementById('lobbyReady').style.display = 'none';
+    document.getElementById('lobbyJoinArea').style.display = 'none';
+    this.setStatus('');
+  },
+};
+
+// ── Seeded shuffle (same seed = same order on both peers) ──────────
+function seededShuffle(arr, seed) {
+  // Simple mulberry32 PRNG
+  let s = seed >>> 0;
+  function rand() {
+    s |= 0; s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── Apply opponent attack to my (player's) cards ──────────────────
+function _mpApplyAttack(action) {
+  // action: { attackerTribe, ri, ci, targetRi, targetCi, atkVal, randTargets?, healVal? }
+  const target = G.player.field[action.targetRi][action.targetCi];
+  if(!target) return;
+
+  const fromInfo = { side:'bot', ri:action.ri, ci:action.ci };
+  flashCard('player', action.targetRi, action.targetCi, fromInfo, 'red');
+
+  const tribe = action.attackerTribe;
+  const atkVal = action.atkVal;
+
+  if(tribe === 'warrior') {
+    const bonus = Math.floor(target.def / 2);
+    target.hp -= (atkVal + bonus);
+    addLog('⚔️ ' + MP.opponentName + ' (นักดาบ) ทะลุเกราะ → ' + target.name + ' -' + (atkVal+bonus) + ' HP', 'atk');
+    if(target.hp <= 0) killCard('player', action.targetRi, action.targetCi, Math.abs(target.hp));
+  } else if(tribe === 'mage') {
+    // main target + random targets
+    dealDamageToCard(atkVal, null, target, action.targetRi, action.targetCi, 'player', true);
+    addLog('🪄 ' + MP.opponentName + ' (จอมเวทย์) → ' + target.name, 'atk');
+    if(action.randTargets) {
+      action.randTargets.forEach(t => {
+        const rc = G.player.field[t.ri][t.ci];
+        if(rc) {
+          flashCard('player', t.ri, t.ci, fromInfo, 'red', true);
+          dealDamageToCard(atkVal, null, rc, t.ri, t.ci, 'player', true);
+          addLog('🪄 สุ่มโจมตี → ' + rc.name, 'atk');
+        }
+      });
+    }
+  } else if(tribe === 'mage_heal') {
+    const healTarget = G.bot.field[action.targetRi][action.targetCi];
+    // This is a mage heal for the opponent's own cards — handled differently
+    // Actually opponent heals their own cards; we just render
+    if(healTarget) {
+      const maxHp = healTarget.maxHp || 20;
+      const before = healTarget.hp;
+      healTarget.hp = Math.min(maxHp, healTarget.hp + action.healVal);
+      addLog('🪄 ' + MP.opponentName + ' ฟื้นฟู ' + healTarget.name + ' +' + (healTarget.hp-before), 'sys');
+    }
+    if(action.randHealTargets) {
+      action.randHealTargets.forEach(t => {
+        const rc = G.bot.field[t.ri][t.ci];
+        if(rc) {
+          const mxHp = rc.maxHp || 20;
+          rc.hp = Math.min(mxHp, rc.hp + action.randHealVal);
+        }
+      });
+    }
+  } else if(tribe === 'healer') {
+    dealDamageToCard(atkVal, null, target, action.targetRi, action.targetCi, 'player', false);
+    addLog('💚 ' + MP.opponentName + ' (นักฟื้นฟู) → ' + target.name, 'atk');
+    if(action.rand2 !== undefined) {
+      const r2 = G.player.field[action.rand2ri][action.rand2ci];
+      if(r2) {
+        flashCard('player', action.rand2ri, action.rand2ci, fromInfo, 'red', true);
+        dealDamageToCard(Math.floor(atkVal/2), null, r2, action.rand2ri, action.rand2ci, 'player', false);
+      }
+    }
+  } else if(tribe === 'assassin') {
+    const finalAtk = action.assassinBack ? Math.max(0, atkVal-1) : (atkVal+1);
+    dealDamageToCard(finalAtk, null, target, action.targetRi, action.targetCi, 'player', false);
+    addLog('🗡️ ' + MP.opponentName + ' (นักฆ่า) → ' + target.name, 'atk');
+    if(!action.assassinBack && action.overkill > 0) {
+      const adjData = getAdjacent('player', action.targetCi);
+      if(adjData) {
+        dealDamageToCard(action.overkill*2, null, adjData.c, adjData.ri, adjData.ci, 'player', false);
+      }
+    }
+  } else if(tribe === 'ranger') {
+    const missingHp = Math.max(0, target.maxHp - target.hp);
+    const bonus = Math.floor(missingHp/4);
+    dealDamageToCard(atkVal+bonus, null, target, action.targetRi, action.targetCi, 'player', false);
+    addLog('🏹 ' + MP.opponentName + ' (นักธนู) → ' + target.name, 'atk');
+  } else {
+    dealDamageToCard(atkVal, null, target, action.targetRi, action.targetCi, 'player', false);
+    addLog('⚔️ ' + MP.opponentName + ' → ' + target.name + ' ATK ' + atkVal, 'atk');
+  }
+}
+
+function _mpApplyRogueSkill(action) {
+  // action: { skill, targetRi, targetCi }
+  const skill = action.skill;
+  addLog('🎭 ' + MP.opponentName + ' ใช้สกิล: ' + skill, 'sys');
+  if(skill === 'weaken') {
+    G.player.field.forEach(row => row.forEach(c => { if(c) { c.atkBonus = (c.atkBonus||0) - 2; c.bonusDecayNextTurn = true; } }));
+  } else if(skill === 'shatter') {
+    G.player.field[0].forEach(c => {
+      if(c) { c._savedDef = c.def; c.def = 0; if(c.tribe==='tank') c.tauntActive=false; }
+    });
+    G.rogueShatterActiveOnPlayer = true;  // flag to restore at end of opponent's turn
+  } else if(skill === 'double' && action.targetRi !== undefined) {
+    const tc = G.bot.field[action.targetRi][action.targetCi];
+    if(tc) { G.rogueDoubleActive = true; } // handled on opponent side, just note it
+  } else if(skill === 'boost') {
+    G.bot.field.forEach(row => row.forEach(c => { if(c) c.atkBonus = (c.atkBonus||0) + 2; }));
+  }
+}
+
+// ── Lobby button handlers ─────────────────────────────────────────
+function lobbyCreateRoom() {
+  const name = document.getElementById('lobbyNameInput').value.trim() || 'ผู้เล่น1';
+  MP.setStatus('⏳ กำลังสร้างห้อง...', '#f59e0b');
+  MP.create(name);
+}
+
+function lobbyShowJoin() {
+  const joinArea = document.getElementById('lobbyJoinArea');
+  joinArea.style.display = joinArea.style.display === 'none' ? '' : 'none';
+}
+
+function lobbyJoinRoom() {
+  const name = document.getElementById('lobbyNameInput').value.trim() || 'ผู้เล่น2';
+  const code = document.getElementById('lobbyRoomInput').value.trim();
+  if(!code || code.length !== 6) { MP.setStatus('❌ กรุณาใส่รหัส 6 หลัก', '#f87171'); return; }
+  MP.setStatus('⏳ กำลังเชื่อมต่อ...', '#f59e0b');
+  MP.join(name, code);
+}
+
+function lobbyCancelWait() {
+  MP._resetLobby();
+}
+
+function lobbyStartGame() {
+  // Host chooses who goes first
+  openModal('⚔️ เลือกลำดับการเล่น',
+    '<div style="line-height:1.8;font-size:0.85rem"><p style="margin-bottom:10px">เลือกว่าใครเริ่มเทิร์นแรก</p>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+    '<div style="flex:1;min-width:140px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:10px">' +
+    '<div style="color:#f87171;font-weight:700;margin-bottom:4px">🗡️ คุณเริ่มก่อน</div>' +
+    '<div style="color:var(--text2);font-size:0.78rem">✅ เลือกการ์ดก่อน<br>✅ DEF regen ก่อนใคร<br>⚠️ โจมตีเทิร์น 1 ได้แค่ 1 ครั้ง</div></div>' +
+    '<div style="flex:1;min-width:140px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px">' +
+    '<div style="color:#f59e0b;font-weight:700;margin-bottom:4px">🛡️ ' + MP.opponentName + ' เริ่มก่อน</div>' +
+    '<div style="color:var(--text2);font-size:0.78rem">✅ โจมตีได้ 2 ครั้งปกติ<br>⚠️ เลือกการ์ดทีหลัง</div></div>' +
+    '</div></div>',
+    [
+      {label:'🗡️ ฉันเริ่มก่อน', cls:'', fn:()=>{ closeModal(); MP.hostStartGame(true); G.firstTurnLimitAttack=true; }},
+      {label:'🛡️ ' + MP.opponentName + ' เริ่มก่อน', cls:'gold', fn:()=>{ closeModal(); MP.hostStartGame(false); }},
+    ]
+  );
+}
+
+// ── MP-aware wrappers for key actions ────────────────────────────
+// Called INSTEAD of the normal functions when MP.active = true
+
+function mpDraftPickCard(idx) {
+  if(idx < 0 || idx >= G.draftPool.length) return;
+  if(G.draftPickLocked) return;
+  G.draftPickLocked = true;
+  const card = G.draftPool.splice(idx, 1)[0];
+  G.player.hand.push(card);
+  addLog('👤 คุณเลือก: ' + card.name, 'sys');
+  MP.sendAction({ type:'DRAFT_PICK', idx });
+  showDraftPickPopup('player', card);
+  updateDraftUI();
+  setTimeout(() => {
+    G.draftPickLocked = false;
+    draftNextTurn();
+  }, 2200);
+}
+
+function mpFinishSetup() {
+  // Validate
+  const hasCard = G.player.field[0].some(Boolean) || G.player.field[1].some(Boolean);
+  if(!hasCard) { toast('⚠️ วางการ์ดอย่างน้อย 1 ใบก่อนเริ่มเกม'); return; }
+  G.mulliganDone = true;
+  G.setupMode = false;
+  G.selectedHandCard = null;
+  // Send my field to opponent
+  MP.sendAction({
+    type: 'SETUP_FIELD',
+    field: G.player.field.map(row => row.map(c => c ? {...c} : null))
+  });
+  addLog('✅ คุณวางการ์ดเสร็จแล้ว รอคู่ต่อสู้...', 'sys');
+  // If it's my turn, start draw phase; otherwise wait
+  if(G.playerGoesFirst) {
+    startDrawPhase();
+  } else {
+    G.phase = 'waiting_opponent_setup';
+    renderGame();
+  }
+}
+
+
 
 showPage('gallery');
 
@@ -4653,6 +4823,853 @@ window.addEventListener('resize', () => {
   if(typeof G !== 'undefined' && G && G.player) renderGame();
   if(typeof TUT !== 'undefined' && TUT.active && TUT.G) { tutRenderGame(); tutUpdateSpotlight(); }
 });
+
+// ============================================================
+//  MULTIPLAYER ENGINE  (PeerJS P2P)
+// ============================================================
+
+// ---- Lobby UI helpers ----
+function lobbyShowStep(id) {
+  ['lobbyStepName','lobbyStepChoice','lobbyStepHost','lobbyStepJoin','lobbyStepReady']
+    .forEach(s => document.getElementById(s).style.display = s===id ? '' : 'none');
+}
+
+function lobbyConfirmName() {
+  const n = document.getElementById('lobbyNameInput').value.trim();
+  if(!n) { document.getElementById('lobbyNameInput').focus(); return; }
+  MP.myName = n;
+  document.getElementById('lobbyMyNameDisplay').textContent = n;
+  lobbyShowStep('lobbyStepChoice');
+}
+
+function lobbyBack() {
+  lobbyCancel();
+  lobbyShowStep('lobbyStepName');
+}
+
+function lobbyShowChoice() { lobbyShowStep('lobbyStepChoice'); }
+function lobbyShowJoin()   {
+  document.getElementById('lobbyStatusJoin').textContent = '';
+  document.getElementById('lobbyStatusJoin').className = 'lobby-status';
+  lobbyShowStep('lobbyStepJoin');
+}
+
+function lobbyCopyCode() {
+  const code = document.getElementById('lobbyRoomCode').textContent;
+  navigator.clipboard && navigator.clipboard.writeText(code).then(() => toast('คัดลอกรหัสแล้ว ✓'));
+}
+
+function lobbySetStatus(elId, msg, cls='info') {
+  const el = document.getElementById(elId);
+  if(el) { el.textContent = msg; el.className = 'lobby-status ' + cls; }
+}
+
+// Generate short 4-char room code from peer ID prefix
+function makeRoomCode() {
+  return Math.random().toString(36).slice(2,6).toUpperCase();
+}
+
+// ---- Create Room (Host) ----
+function lobbyCreateRoom() {
+  if(!MP.myName) { lobbyShowStep('lobbyStepName'); return; }
+  lobbyShowStep('lobbyStepHost');
+  MP.isHost = true;
+  MP.mySide = 'player';
+  MP.roomCode = makeRoomCode();
+  document.getElementById('lobbyRoomCode').textContent = MP.roomCode;
+
+  // Create PeerJS with our room code as ID (prefixed to avoid collision)
+  const peerId = 'hc-' + MP.roomCode;
+  MP.peer = new Peer(peerId);
+
+  MP.peer.on('open', () => {
+    console.log('[Host] Peer open:', peerId);
+  });
+
+  MP.peer.on('connection', conn => {
+    if(MP.connected) { conn.close(); return; } // allow only 1 guest
+    MP.conn = conn;
+    setupConn(conn);
+  });
+
+  MP.peer.on('error', e => {
+    console.error('[Host] PeerJS error:', e);
+    const msg = e.type === 'unavailable-id' ? 'รหัสห้องนี้ถูกใช้งานอยู่ ลองสร้างใหม่' : 'เกิดข้อผิดพลาด: ' + e.message;
+    lobbySetStatus('lobbyStatusHost', '❌ ' + msg, 'err');
+  });
+}
+
+// ---- Join Room (Guest) ----
+function lobbyJoinRoom() {
+  const code = document.getElementById('lobbyCodeInput').value.trim().toUpperCase();
+  if(code.length < 4) {
+    lobbySetStatus('lobbyStatusJoin','⚠️ ใส่รหัส 4 หลัก','err'); return;
+  }
+  lobbySetStatus('lobbyStatusJoin','⏳ กำลังเชื่อมต่อ...','info');
+  MP.isHost = false;
+  MP.mySide = 'bot';   // from host's G perspective, guest controls "bot" side
+  MP.roomCode = code;
+
+  // Guest gets a random peer ID
+  MP.peer = new Peer();
+  MP.peer.on('open', () => {
+    const hostId = 'hc-' + code;
+    const conn = MP.peer.connect(hostId, { reliable: true });
+    MP.conn = conn;
+    setupConn(conn);
+  });
+  MP.peer.on('error', e => {
+    console.error('[Guest] PeerJS error:', e);
+    lobbySetStatus('lobbyStatusJoin','❌ ไม่พบห้อง หรือเกิดข้อผิดพลาด: ' + e.type, 'err');
+  });
+}
+
+// ---- Setup connection handlers ----
+function setupConn(conn) {
+  conn.on('open', () => {
+    console.log('[MP] Connected!');
+    MP.connected = true;
+    // Exchange names
+    mpSend({ type:'hello', name: MP.myName });
+  });
+
+  conn.on('data', data => {
+    console.log('[MP] recv:', data.type);
+    mpHandleMessage(data);
+  });
+
+  conn.on('close', () => {
+    console.log('[MP] Connection closed');
+    mpHandleDisconnect();
+  });
+
+  conn.on('error', e => {
+    console.error('[MP] Conn error:', e);
+    mpHandleDisconnect();
+  });
+}
+
+// ---- Send helper ----
+function mpSend(data) {
+  if(MP.conn && MP.conn.open) {
+    try { MP.conn.send(data); } catch(e) { console.error('[MP] send error:', e); }
+  }
+}
+
+// ---- Message handler ----
+function mpHandleMessage(data) {
+  switch(data.type) {
+
+    case 'hello':
+      MP.opponentName = data.name;
+      if(MP.isHost) {
+        // Host received guest hello → show ready step for host
+        showLobbyReady();
+        // Send back own hello if not yet
+        mpSend({ type:'hello', name: MP.myName });
+      } else {
+        // Guest received host hello → show ready step for guest
+        showLobbyReady();
+      }
+      break;
+
+    case 'start_game':
+      // Host broadcasts seed + order to guest
+      mpStartGameAsGuest(data);
+      break;
+
+    case 'action':
+      // Only host receives actions from guest and applies them
+      if(MP.isHost) {
+        mpApplyGuestAction(data.action);
+      }
+      break;
+
+    case 'state_sync':
+      // Guest receives full state from host and renders
+      if(!MP.isHost) {
+        mpApplyStateSync(data.state, data.guestHand);
+      }
+      break;
+
+    case 'opponent_disconnected':
+      mpHandleDisconnect();
+      break;
+  }
+}
+
+function showLobbyReady() {
+  lobbyShowStep('lobbyStepReady');
+  // Set names - host is P1, guest is P2
+  if(MP.isHost) {
+    document.getElementById('lobbyP1Name').textContent = MP.myName + ' (คุณ)';
+    document.getElementById('lobbyP2Name').textContent = MP.opponentName;
+    document.getElementById('lobbyHostBtn').style.display = '';
+    document.getElementById('lobbyGuestWait').style.display = 'none';
+  } else {
+    document.getElementById('lobbyP1Name').textContent = MP.opponentName;
+    document.getElementById('lobbyP2Name').textContent = MP.myName + ' (คุณ)';
+    document.getElementById('lobbyHostBtn').style.display = 'none';
+    document.getElementById('lobbyGuestWait').style.display = '';
+  }
+}
+
+// ---- Host starts game ----
+function lobbyStartGame() {
+  if(!MP.connected) return;
+  // Generate shared seed (deck order)
+  const seed = Date.now();
+  const shuffledIds = seededShuffle([...Array(35)].map((_,i)=>i+1), seed);
+  mpSend({ type:'start_game', seed, shuffledIds });
+  mpInitGameMultiplayer(shuffledIds, true);
+}
+
+// ---- Guest receives start ----
+function mpStartGameAsGuest(data) {
+  mpInitGameMultiplayer(data.shuffledIds, false);
+}
+
+// ---- Seeded shuffle so both sides get same deck ----
+function seededShuffle(arr, seed) {
+  const a = [...arr];
+  let s = seed;
+  for(let i=a.length-1;i>0;i--){
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    const j = Math.abs(s) % (i+1);
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+// ---- Init multiplayer game ----
+function mpInitGameMultiplayer(shuffledIds, isHost) {
+  showPage('game');
+  // Build G same as initGame but with shared deck
+  G = {
+    deck: [...shuffledIds],
+    player: { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0 },
+    bot:    { hp:20, maxHp:20, hand:[], field:[[null,null,null],[null,null,null]], graveyard:[], rogueGlobalTurn:0 },
+    turn: 'player', phase: 'setup', turnNum: 1,
+    phaseTimer: null, phaseTimeLeft: 0, log: [],
+    attacksDoneThisTurn: {front:false,back:false},
+    setupMode: false, swapMode: false, swapSrc: null,
+    selectedAttacker: null, attackerZone: null, attackTarget: null,
+    playerGoesFirst: null, selectedHandCard: null,
+    rogueShatterActive: false, rogueDoubleActive: false, rogueSkillUsedThisTurn: false,
+    firstTurnLimitAttack: false, flashCards: [],
+    mulliganDone: false, mulliganSelected: [],
+    discardUsedThisTurn: false,
+    _mp: true,  // multiplayer flag
+  };
+  // Host = player side; Guest = controls G.bot but sees it as "player" locally
+  // Both go through draft on their own screen, host syncs final hands
+  showFirstChoice();
+}
+
+// ---- State sync (Host → Guest) ----
+// Host sends G state minus guest's private hand
+function mpSyncState() {
+  if(!MP.isHost || !MP.connected) return;
+  // Deep copy G, strip timers and functions
+  const state = mpSerializeG();
+  // Guest's hand = G.bot.hand (from host perspective)
+  const guestHand = G.bot.hand.map(c => ({...c}));
+  // Hide guest hand from sync (guest already has it locally)
+  state.bot = {...state.bot, hand: [] };
+  mpSend({ type:'state_sync', state, guestHand });
+}
+
+function mpSerializeG() {
+  return JSON.parse(JSON.stringify({
+    deck: G.deck,
+    player: G.player,
+    bot: G.bot,
+    turn: G.turn, phase: G.phase, turnNum: G.turnNum,
+    phaseTimeLeft: G.phaseTimeLeft, log: G.log,
+    attacksDoneThisTurn: G.attacksDoneThisTurn,
+    setupMode: G.setupMode, swapMode: G.swapMode, swapSrc: G.swapSrc,
+    selectedAttacker: G.selectedAttacker, attackerZone: G.attackerZone,
+    attackTarget: G.attackTarget, playerGoesFirst: G.playerGoesFirst,
+    rogueShatterActive: G.rogueShatterActive, rogueDoubleActive: G.rogueDoubleActive,
+    rogueSkillUsedThisTurn: G.rogueSkillUsedThisTurn,
+    firstTurnLimitAttack: G.firstTurnLimitAttack, flashCards: G.flashCards,
+    mulliganDone: G.mulliganDone, discardUsedThisTurn: G.discardUsedThisTurn,
+    _mp: true,
+  }));
+}
+
+// ---- Guest applies synced state ----
+function mpApplyStateSync(state, guestHand) {
+  // Restore timers that weren't synced
+  const savedTimer = G.phaseTimer;
+  const savedTimerLeft = G.phaseTimeLeft;
+  clearPhaseTimer();
+
+  // Guest = "bot" in host's G, so we flip perspective:
+  // host's G.player → guest sees as opponent (top)
+  // host's G.bot    → guest sees as themselves (bottom)
+  const flipped = {
+    ...state,
+    player: state.bot,   // guest's own side
+    bot: state.player,   // opponent
+    // Restore guest's private hand (host sent it separately)
+    _flipped: true,
+  };
+  flipped.player = { ...flipped.player, hand: guestHand };
+
+  // Preserve UI-only fields
+  flipped.phaseTimer = null;
+  flipped.selectedAttacker = G.selectedAttacker;
+  flipped.selectedHandCard = G.selectedHandCard;
+  flipped.flashCards = state.flashCards || [];
+
+  Object.assign(G, flipped);
+  G._mp = true;
+
+  // Fix attacksDoneThisTurn perspective flip
+  // (from host's view: front/back track host's attacks)
+  // Guest needs to know their own attacks done
+  // Since we're turn-based and it's the other player's turn when sync arrives, it's fine.
+
+  renderGame();
+  // Restart phase timer if needed
+  if(state.phase !== 'bot' && state.phase !== 'setup' && state.phase !== 'ended') {
+    if(savedTimerLeft > 0) startPhaseTimer(savedTimerLeft, state.phase);
+  }
+}
+
+// ---- Guest sends action to host ----
+function mpSendAction(action) {
+  if(!MP.isHost && MP.connected) {
+    mpSend({ type:'action', action });
+  }
+}
+
+// ---- Host applies guest action ----
+function mpApplyGuestAction(action) {
+  if(!MP.isHost) return;
+  console.log('[Host] Applying guest action:', action.type);
+
+  // All guest actions operate on G.bot side (host perspective)
+  switch(action.type) {
+    case 'setup_place':
+      if(G.bot.hand[action.handIdx] && G.phase === 'setup') {
+        const placed = G.bot.hand.splice(action.handIdx, 1)[0];
+        if(placed.tribe === 'rogue') placed.rogueTurnCount = 0;
+        G.bot.field[action.ri][action.ci] = placed;
+      }
+      break;
+    case 'setup_swap_hand':
+      // Guest swaps hand card with field card
+      if(G.bot.hand[action.handIdx]) {
+        const hCard = G.bot.hand.splice(action.handIdx, 1)[0];
+        if(hCard.tribe === 'rogue') hCard.rogueTurnCount = 0;
+        const old = G.bot.field[action.ri][action.ci];
+        if(old) G.bot.hand.push(old);
+        G.bot.field[action.ri][action.ci] = hCard;
+      }
+      break;
+    case 'setup_finish':
+      // Guest finished setup
+      G.bot._setupDone = true;
+      mpCheckBothSetupDone();
+      break;
+    case 'setting_swap':
+      if(G.bot.field[action.r1][action.c1] !== undefined) {
+        const a = G.bot.field[action.r1][action.c1];
+        const b = G.bot.field[action.r2][action.c2];
+        G.bot.field[action.r1][action.c1] = b;
+        G.bot.field[action.r2][action.c2] = a;
+      }
+      break;
+    case 'end_turn':
+      // Guest ended their turn → flip to host's turn
+      mpGuestEndTurn();
+      break;
+    case 'draft_pick':
+      // Guest picked a card during draft
+      if(G.draftPool && G.draftPool[action.idx]) {
+        const card = G.draftPool.splice(action.idx, 1)[0];
+        G.bot.hand.push(card);
+        addLog('🤖 ' + MP.opponentName + ' เลือก: ' + card.name, 'sys');
+        draftNextTurn(); // continue draft
+      }
+      break;
+    case 'discard_offer_confirm':
+      // Guest used discard offer
+      if(G._guestDiscardPeek) {
+        const discarded = G.bot.hand.splice(action.chosenIdx, 1)[0];
+        G.deck.push(discarded.id);
+        G.deck = shuffle(G.deck);
+        G.bot.hand.push(G._guestDiscardPeek);
+        G._guestDiscardPeek = null;
+        addLog('🔄 ' + MP.opponentName + ' ทิ้ง ' + discarded.name, 'sys');
+      }
+      break;
+    case 'discard_offer_skip':
+      if(G._guestDiscardPeek) {
+        G.deck.push(G._guestDiscardPeek.id);
+        G._guestDiscardPeek = null;
+      }
+      break;
+    // Attack actions - guest attacks host's player field
+    case 'attack_select':
+      G.selectedAttacker = action.attacker;
+      G.attackerZone = 'selected';
+      break;
+    case 'attack_fire':
+      mpGuestAttackFire(action);
+      break;
+    case 'rogue_skill':
+      mpGuestRogueSkill(action);
+      break;
+    case 'rogue_skip':
+      G.rogueSkillUsedThisTurn = true;
+      startAttackPhase();
+      break;
+  }
+  mpSyncState();
+  renderGame();
+}
+
+function mpCheckBothSetupDone() {
+  // Both player and bot (guest) finished setup
+  if(G.player._setupDone && G.bot._setupDone) {
+    delete G.player._setupDone;
+    delete G.bot._setupDone;
+    G.setupMode = false; G.mulliganDone = true;
+    addLog('✅ ทั้งสองฝ่ายพร้อมแล้ว! เริ่มเกม','sys');
+    if(G.playerGoesFirst) startDrawPhase();
+    else mpStartGuestTurn();
+    mpSyncState();
+  }
+}
+
+function mpGuestEndTurn() {
+  // Mirror of endPlayerTurn but for G.bot
+  if(G.rogueShatterActive) {
+    G.player.field[0].forEach(c => {
+      if(c && c.tribe==='tank' && c._savedDef!==undefined) {
+        c.def=c._savedDef; delete c._savedDef; c.tauntActive=c.def>0;
+      }
+    });
+    G.rogueShatterActive = false;
+    addLog('💥 DEF ฟื้นตัว (หมดผลทลายเกราะ)','sys');
+  }
+  addLog('── จบเทิร์น ' + MP.opponentName + ' ──','sys');
+  G.turn = 'player';
+  G.turnNum++;
+  checkWin();
+  if(G.player.hp>0 && G.bot.hp>0) startDrawPhase();
+  renderGame();
+}
+
+function mpStartGuestTurn() {
+  // Start guest (bot) turn in multiplayer
+  G.turn = 'bot';
+  G.phase = 'draw';
+  G.discardUsedThisTurn = false;
+  G.rogueSkillUsedThisTurn = false;
+  G.rogueDoubleActive = false;
+  addLog('── เทิร์น ' + G.turnNum + ' ของ ' + MP.opponentName + ' ──','sys');
+
+  // DEF regen for bot field
+  G.bot.field.forEach(row => row.forEach(c => {
+    if(!c) return;
+    const defMax = c.tribe==='tank' ? 10 : c.tribe==='rogue' ? 6 : 4;
+    c.def = Math.min(defMax, c.def + (c.tribe==='tank' ? 2 : 1));
+    if(c.tribe==='tank') c.tauntActive = c.def>0;
+    if(c.tribe==='rogue') {
+      c.rogueTurnCount = (c.rogueTurnCount||0)+1;
+      if(c.rogueTurnCount%3===0) {
+        c.roguePoints = Math.min((c.roguePoints||0)+1,2);
+        addLog('🎭 ' + c.name + ' ได้แต้มความสามารถ +1','sys');
+      }
+    }
+    if(c.bonusDecayNextTurn) { c.atkBonus=0; c.bonusDecayNextTurn=false; }
+    c.attackedThisTurn=false; c.rogueUsedThisTurn=false;
+  }));
+
+  // Draw card for bot (guest)
+  if(G.bot.hand.length < 6) {
+    if(G.deck.length>0) {
+      G.bot.hand.push(makeCard(G.deck.pop()));
+      addLog('📥 ' + MP.opponentName + ' จั่วการ์ด 1 ใบ','sys');
+    }
+  } else if(G.deck.length>0) {
+    // Discard offer for guest — host peeks card and sends to guest
+    const topId = G.deck.pop();
+    G._guestDiscardPeek = makeCard(topId);
+  }
+
+  // Fill empty bot slots
+  const emptyBot = G.bot.field[0].filter(x=>!x).length + G.bot.field[1].filter(x=>!x).length;
+  if(emptyBot>0) G.bot._setupDone = false; // guest needs to place
+
+  renderGame();
+  mpSyncState();
+  startPhaseTimer(60,'draw');
+}
+
+function mpGuestAttackFire(action) {
+  // Guest attacks: attacker is from G.bot.field, target is from G.player.field
+  const ac = G.bot.field[action.ari][action.aci];
+  if(!ac) return;
+  const target = G.player.field[action.tri][action.tci];
+  if(!target) return;
+
+  const rdMult = (G.botDoubleActive || G.rogueDoubleActive) ? 2 : 1;
+  const atkVal = Math.max(0, (ac.atk + (ac.atkBonus||0)) * rdMult);
+  flashCard('player', action.tri, action.tci, {side:'bot', ri:action.ari, ci:action.aci}, 'red');
+
+  // Use existing damage logic
+  dealDamageToCard(atkVal, ac, target, action.tri, action.tci, 'player', action.ignoreRow||false);
+  ac.attackedThisTurn = true;
+  if(action.ari===0) G.attacksDoneThisTurn.front=true;
+  else G.attacksDoneThisTurn.back=true;
+  checkWin();
+}
+
+function mpGuestRogueSkill(action) {
+  const card = G.bot.field[action.ri][action.ci];
+  if(!card || card.tribe!=='rogue') return;
+  // Mirror rogue skills but targeting G.player side
+  switch(action.skill) {
+    case 'weaken':
+      G.player.field.forEach(row => row.forEach(c => { if(c) { c.atkBonus=(c.atkBonus||0)-2; c.bonusDecayNextTurn=true; }}));
+      card.roguePoints = Math.max(0,(card.roguePoints||0)-1);
+      addLog('⬇️ ' + MP.opponentName + ' ใช้อ่อนแอ','sys');
+      break;
+    case 'shatter':
+      G.player.field.forEach(row => row.forEach(c => {
+        if(c) { c._savedDef=c.def; c.def=0; if(c.tribe==='tank') c.tauntActive=false; }
+      }));
+      G.rogueShatterActive = true;
+      card.roguePoints = Math.max(0,(card.roguePoints||0)-1);
+      addLog('💥 ' + MP.opponentName + ' ใช้ทลายเกราะ','sys');
+      break;
+    case 'double':
+      card.atk *= 2; card.heal *= 2;
+      card._doubledThisTurn = true;
+      card.bonusDecayNextTurn = true;
+      G.botDoubleActive = true;
+      card.roguePoints = Math.max(0,(card.roguePoints||0)-1);
+      addLog('✨ ' + MP.opponentName + ' ใช้พลังสองเท่า','sys');
+      break;
+    case 'boostAll':
+      G.bot.field.forEach(row => row.forEach(c => { if(c) { c.atkBonus=(c.atkBonus||0)+2; c.bonusDecayNextTurn=true; }}));
+      card.roguePoints = Math.max(0,(card.roguePoints||0)-1);
+      G.rogueSkillUsedThisTurn = true;
+      addLog('⚡ ' + MP.opponentName + ' ใช้ระเบิดพลัง','sys');
+      break;
+  }
+}
+
+// ---- Disconnect handling ----
+function mpHandleDisconnect() {
+  if(!MP.connected) return;
+  MP.connected = false;
+  if(G && G._mp && G.phase !== 'ended') {
+    G.phase = 'ended';
+    clearPhaseTimer();
+    openModal('📡 การเชื่อมต่อขาด',
+      '<p>' + MP.opponentName + ' ออกจากเกมแล้ว</p>',
+      [
+        {label:'🔄 กลับหน้าหลัก', cls:'green', fn:()=>{closeModal();lobbyCancel();showPage('gallery');}},
+        {label:'🔁 เล่นกับบอทแทน', cls:'', fn:()=>{closeModal();lobbyCancel();initGame();}},
+      ]
+    );
+  }
+}
+
+// ---- Cancel / cleanup ----
+function lobbyCancel() {
+  if(MP.conn) { try{MP.conn.close();}catch(e){} MP.conn=null; }
+  if(MP.peer) { try{MP.peer.destroy();}catch(e){} MP.peer=null; }
+  MP.connected=false; MP.isHost=false; MP.roomCode='';
+  lobbyShowStep('lobbyStepChoice');
+}
+
+// ---- showPage override to update nav ----
+const _origShowPage = showPage;
+
+// ---- HP bar label: show player names ----
+function mpGetSideName(side) {
+  if(!G || !G._mp) return side==='player' ? 'คุณ' : 'บอท';
+  if(side==='player') return MP.myName || 'คุณ';
+  return MP.opponentName || 'ฝ่ายตรงข้าม';
+}
+
+// ---- Is it my turn? (for UI locking) ----
+function mpIsMyTurn() {
+  if(!G || !G._mp) return true; // vs bot: always my turn
+  if(MP.isHost) return G.turn === 'player';
+  else return G.turn === 'bot'; // guest controls "bot" side
+}
+
+// ---- Block interactions when not my turn ----
+function mpCheckTurn() {
+  if(!G || !G._mp) return true;
+  if(!mpIsMyTurn()) {
+    toast('⏳ รอคิวของคุณ...');
+    return false;
+  }
+  return true;
+}
+
+// ============================================================
+//  HOOKS — intercept game functions for multiplayer
+// ============================================================
+
+// --- Draft: Guest sends pick to host ---
+const _origDraftPickCard = draftPickCard;
+window.draftPickCard = function(idx) {
+  if(G && G._mp && !MP.isHost) {
+    // Guest sends pick, host applies and syncs back
+    mpSendAction({ type:'draft_pick', idx });
+    // Optimistically close modal and wait for sync
+    closeModal();
+    return;
+  }
+  // Host or vs-bot: original behavior + sync after
+  _origDraftPickCard(idx);
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- After draft, sync hands from host to guest ---
+const _origFinishDraft = finishDraft;
+window.finishDraft = function() {
+  _origFinishDraft();
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- onSlotClick: guest sends placement actions ---
+const _origOnSlotClick = onSlotClick;
+window.onSlotClick = function(side, ri, ci) {
+  if(G && G._mp && !mpIsMyTurn() && G.phase !== 'setup') {
+    toast('⏳ รอคิวของคุณ...'); return;
+  }
+  if(G && G._mp && !MP.isHost) {
+    const phase = G.phase;
+    if((phase==='setup' || G.setupMode) && side==='player') {
+      if(G.selectedHandCard !== null) {
+        const card = G.player.field[ri][ci];
+        if(!card) {
+          mpSendAction({ type:'setup_place', handIdx:G.selectedHandCard, ri, ci });
+        } else {
+          mpSendAction({ type:'setup_swap_hand', handIdx:G.selectedHandCard, ri, ci });
+        }
+        // Local optimistic update
+        _origOnSlotClick(side, ri, ci);
+        return;
+      }
+    }
+    if(phase==='setting' && side==='player') {
+      // setting swap handled separately via swap click
+    }
+  }
+  _origOnSlotClick(side, ri, ci);
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- finishSetup: guest sends finish action ---
+const _origFinishSetup = finishSetup;
+window.finishSetup = function() {
+  if(G && G._mp && !MP.isHost) {
+    const hasCard = G.player.field[0].some(Boolean) || G.player.field[1].some(Boolean);
+    if(!hasCard) { toast('⚠️ วางการ์ดอย่างน้อย 1 ใบก่อนเริ่มเกม'); return; }
+    mpSendAction({ type:'setup_finish' });
+    addLog('✅ คุณพร้อมแล้ว รอฝ่ายตรงข้าม...','sys');
+    G.setupMode = false;
+    renderGame();
+    return;
+  }
+  if(G && G._mp && MP.isHost) {
+    // Host finishes setup
+    const hasCard = G.player.field[0].some(Boolean) || G.player.field[1].some(Boolean);
+    if(!hasCard) { toast('⚠️ วางการ์ดอย่างน้อย 1 ใบก่อนเริ่มเกม'); return; }
+    G.mulliganDone = true;
+    G.setupMode = false;
+    G.player._setupDone = true;
+    addLog('✅ คุณพร้อมแล้ว รอฝ่ายตรงข้าม...','sys');
+    renderGame();
+    mpCheckBothSetupDone();
+    mpSyncState();
+    return;
+  }
+  _origFinishSetup();
+};
+
+// --- startAttackPhase: block if not my turn ---
+const _origStartAttackPhase = startAttackPhase;
+window.startAttackPhase = function() {
+  if(G && G._mp && !mpIsMyTurn()) { toast('⏳ รอคิวของคุณ...'); return; }
+  _origStartAttackPhase();
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- Attack target click: intercept for guest ---
+const _origOnBotTargetClick = onBotTargetClick;
+window.onBotTargetClick = function(ri, ci) {
+  if(G && G._mp && !MP.isHost) {
+    // Guest targeting host's field (appears as "bot" from guest's flipped view)
+    // In guest's view "bot" = opponent = host's G.player
+    const atk = G.selectedAttacker;
+    if(!atk) return;
+    mpSendAction({
+      type: 'attack_fire',
+      ari: atk.ri, aci: atk.ci,
+      tri: ri, tci: ci,
+      isMageAttack: !!atk.isMageAttack,
+      ignoreRow: false,
+    });
+    G.selectedAttacker = null;
+    renderGame();
+    return;
+  }
+  _origOnBotTargetClick(ri, ci);
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- endPlayerTurn: guest sends end_turn ---
+const _origEndPlayerTurn = endPlayerTurn;
+window.endPlayerTurn = function() {
+  if(G && G._mp && !MP.isHost) {
+    mpSendAction({ type:'end_turn' });
+    G.phase = 'bot'; // locally show waiting state
+    addLog('── ส่งการ์ดให้ฝ่ายตรงข้าม ──','sys');
+    renderGame();
+    return;
+  }
+  _origEndPlayerTurn();
+  if(G && G._mp && MP.isHost) mpSyncState();
+};
+
+// --- Setting phase swap: guest sends swap ---
+const _origSettingSwap = typeof doSettingSwap === 'function' ? doSettingSwap : null;
+
+// Hook into onSlotClick for setting phase guest
+const _slotClickForSetting = window.onSlotClick;
+window.onSlotClick = function(side, ri, ci) {
+  if(G && G._mp && !MP.isHost && G.phase==='setting' && side==='player') {
+    if(!G.swapSrc) {
+      G.swapSrc = {side:'player', ri, ci};
+      renderGame();
+    } else {
+      const src = G.swapSrc;
+      if(!(src.ri===ri && src.ci===ci)) {
+        mpSendAction({ type:'setting_swap', r1:src.ri, c1:src.ci, r2:ri, c2:ci });
+        // Local optimistic swap
+        const a = G.player.field[src.ri][src.ci];
+        const b = G.player.field[ri][ci];
+        G.player.field[src.ri][src.ci] = b;
+        G.player.field[ri][ci] = a;
+      }
+      G.swapSrc = null;
+      renderGame();
+    }
+    return;
+  }
+  _slotClickForSetting(side, ri, ci);
+};
+
+// --- showResult: both sides see correct message ---
+const _origShowResult = showResult;
+window.showResult = function(r) {
+  if(G && G._mp) {
+    // For guest, flip win/lose
+    if(!MP.isHost) {
+      if(r==='win') r='lose';
+      else if(r==='lose') r='win';
+    }
+    if(MP.isHost) mpSyncState();
+  }
+  _origShowResult(r);
+};
+
+// --- Add multiplayer phase display ---
+const _origRenderGame = renderGame;
+window.renderGame = function() {
+  _origRenderGame();
+  // Update HP bar player names if multiplayer
+  if(G && G._mp) {
+    // Try to update name labels in HP bars
+    const labels = document.querySelectorAll('.player-name-label');
+    if(labels.length >= 2) {
+      labels[0].textContent = mpGetSideName('bot');   // top = opponent
+      labels[1].textContent = mpGetSideName('player'); // bottom = me
+    }
+  }
+};
+
+// --- showPage update for online nav ---
+window.showPage = function(p) {
+  _origShowPage(p);
+  document.querySelectorAll('.nav-btn').forEach((b,i) => {
+    if(i===3 && p==='lobby') b.classList.add('active');
+  });
+  if(p==='lobby') {
+    lobbyShowStep(MP.myName ? 'lobbyStepChoice' : 'lobbyStepName');
+  }
+};
+
+// ---- Discard offer guest flow ----
+const _origShowDiscardOffer = showDiscardOffer;
+window.showDiscardOffer = function() {
+  if(G && G._mp && !MP.isHost) {
+    // Guest-side discard: host already peeked card into G._guestDiscardPeek via mpStartGuestTurn
+    // We show local popup using the synced peek card
+    if(!G._guestDiscardPeek) { finishDrawPhase(); return; }
+    const newCard = G._guestDiscardPeek;
+    // Re-use standard discard UI but with hook
+    G._discardPeekCard = newCard;
+    G._discardChosenIdx = null;
+    document.getElementById('discardNewImg').src = IMG[newCard.id];
+    document.getElementById('discardNewLabel').textContent = (TRIBE_ICONS[newCard.tribe]||'') + ' ' + newCard.name;
+    const grid = document.getElementById('discardHandGrid');
+    grid.innerHTML = G.player.hand.map((c,i) =>
+      '<div class="discard-hand-card" id="dh-'+i+'" onclick="selectDiscardCard('+i+')">' +
+      '<img src="'+IMG[c.id]+'" alt="'+c.name+'">' +
+      '<div class="cc-label">'+(TRIBE_ICONS[c.tribe]||'')+' '+c.name+'</div></div>'
+    ).join('');
+    document.getElementById('discardHint').textContent = '';
+    document.getElementById('discardConfirmBtn').disabled = true;
+    document.getElementById('discardOverlay').classList.add('open');
+    return;
+  }
+  _origShowDiscardOffer();
+};
+
+const _origConfirmDiscard = confirmDiscard;
+window.confirmDiscard = function() {
+  if(G && G._mp && !MP.isHost) {
+    if(G._discardChosenIdx === null) return;
+    const discarded = G.player.hand.splice(G._discardChosenIdx, 1)[0];
+    G.player.hand.push(G._discardPeekCard);
+    G.discardUsedThisTurn = true;
+    addLog('🔄 ทิ้ง ' + discarded.name + ' → รับ ' + G._discardPeekCard.name, 'sys');
+    mpSendAction({ type:'discard_offer_confirm', chosenIdx: G._discardChosenIdx });
+    closeDiscardOverlay();
+    finishDrawPhase();
+    return;
+  }
+  _origConfirmDiscard();
+};
+
+const _origSkipDiscard = skipDiscard;
+window.skipDiscard = function() {
+  if(G && G._mp && !MP.isHost) {
+    G.discardUsedThisTurn = true;
+    mpSendAction({ type:'discard_offer_skip' });
+    closeDiscardOverlay();
+    finishDrawPhase();
+    return;
+  }
+  _origSkipDiscard();
+};
+
+console.log('[MP] Multiplayer engine loaded');
+
 </script>
 <div class="phase-popup" id="phasePopup"></div>
 </body>
