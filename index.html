@@ -4257,7 +4257,8 @@ function showPage(p) {
 //     2. Sends to peer so peer can mirror it
 // ============================================================
 
-const MP = {
+window.MP = window.MP || {};
+Object.assign(window.MP, {
   peer: null,
   conn: null,
   isHost: false,
@@ -4610,7 +4611,7 @@ const MP = {
     document.getElementById('lobbyJoinArea').style.display = 'none';
     this.setStatus('');
   },
-};
+});
 
 // ── Seeded shuffle (same seed = same order on both peers) ──────────
 function seededShuffle(arr, seed) {
